@@ -3,12 +3,12 @@
   "visibility": "public-only",
   "projects": [
     {
-      "name": "Atlas",
-      "full_name": "ReignnRule11/Atlas",
-      "html_url": "https://github.com/ReignnRule11/Atlas",
-      "description": null,
-      "language": "Python",
-      "pushed_at": "2026-11-28T13:19:10Z",
+      "name": "Sophia-Central-frontend",
+      "full_name": "ReignnRule11/Sophia-Central-frontend",
+      "html_url": "https://github.com/ReignnRule11/Sophia-Central-frontend",
+      "description": "Production-grade MVP frontend for Sophis Central",
+      "language": "TypeScript",
+      "pushed_at": "2026-11-28T20:09:49Z",
       "default_branch": "main"
     },
     {
@@ -17,16 +17,16 @@
       "html_url": "https://github.com/ReignnRule11/sophia-central-backend",
       "description": "Centralized academic resource and research platform backend",
       "language": "TypeScript",
-      "pushed_at": "2026-11-28T13:02:04Z",
+      "pushed_at": "2026-11-28T18:47:09Z",
       "default_branch": "main"
     },
     {
-      "name": "Sophia-Central-frontend",
-      "full_name": "ReignnRule11/Sophia-Central-frontend",
-      "html_url": "https://github.com/ReignnRule11/Sophia-Central-frontend",
-      "description": "Production-grade MVP frontend for Sophis Central",
-      "language": "TypeScript",
-      "pushed_at": "2026-11-28T11:24:13Z",
+      "name": "Atlas",
+      "full_name": "ReignnRule11/Atlas",
+      "html_url": "https://github.com/ReignnRule11/Atlas",
+      "description": null,
+      "language": "Python",
+      "pushed_at": "2026-11-28T13:19:10Z",
       "default_branch": "main"
     },
     {
