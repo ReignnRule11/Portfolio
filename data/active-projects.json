@@ -3,12 +3,21 @@
   "visibility": "public-only",
   "projects": [
     {
+      "name": "Student-Attendance-DApp",
+      "full_name": "ReignnRule11/Student-Attendance-DApp",
+      "html_url": "https://github.com/ReignnRule11/Student-Attendance-DApp",
+      "description": "A full stack wallet-based attendance application targeting Ethereum Sepolia. ",
+      "language": "TypeScript",
+      "pushed_at": "2026-12-02T16:14:25Z",
+      "default_branch": "main"
+    },
+    {
       "name": "Synqforge-",
       "full_name": "ReignnRule11/Synqforge-",
       "html_url": "https://github.com/ReignnRule11/Synqforge-",
       "description": "SynqForge From idea to industry. SynqForge is an autonomous product creation and lifecycle platform designed to help founders turn ideas into validated product plans, architecture, real applications, tests, and deployments from one workspace.",
       "language": "TypeScript",
-      "pushed_at": "2026-12-01T19:36:03Z",
+      "pushed_at": "2026-12-01T21:56:17Z",
       "default_branch": "main"
     },
     {
@@ -36,15 +45,6 @@
       "description": null,
       "language": "Python",
       "pushed_at": "2026-11-28T13:19:10Z",
-      "default_branch": "main"
-    },
-    {
-      "name": "Student-Attendance-DApp",
-      "full_name": "ReignnRule11/Student-Attendance-DApp",
-      "html_url": "https://github.com/ReignnRule11/Student-Attendance-DApp",
-      "description": "A full stack wallet-based attendance application targeting Ethereum Sepolia. ",
-      "language": "TypeScript",
-      "pushed_at": "2026-11-27T23:45:01Z",
       "default_branch": "main"
     },
     {
