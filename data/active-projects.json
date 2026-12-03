@@ -3,12 +3,21 @@
   "visibility": "public-only",
   "projects": [
     {
+      "name": "AevumPay",
+      "full_name": "ReignnRule11/AevumPay",
+      "html_url": "https://github.com/ReignnRule11/AevumPay",
+      "description": "Intelligent tUSD8 invoice payment and settlement infrastructure on QDay Aevum Testnet.",
+      "language": "TypeScript",
+      "pushed_at": "2026-12-03T12:30:39Z",
+      "default_branch": "main"
+    },
+    {
       "name": "Student-Attendance-DApp",
       "full_name": "ReignnRule11/Student-Attendance-DApp",
       "html_url": "https://github.com/ReignnRule11/Student-Attendance-DApp",
       "description": "A full stack wallet-based attendance application targeting Ethereum Sepolia. ",
       "language": "TypeScript",
-      "pushed_at": "2026-12-02T16:14:25Z",
+      "pushed_at": "2026-12-03T11:44:40Z",
       "default_branch": "main"
     },
     {
@@ -21,39 +30,12 @@
       "default_branch": "main"
     },
     {
-      "name": "Sophia-Central-frontend",
-      "full_name": "ReignnRule11/Sophia-Central-frontend",
-      "html_url": "https://github.com/ReignnRule11/Sophia-Central-frontend",
-      "description": "Production-grade MVP frontend for Sophis Central",
-      "language": "TypeScript",
-      "pushed_at": "2026-12-01T12:33:56Z",
-      "default_branch": "main"
-    },
-    {
-      "name": "sophia-central-backend",
-      "full_name": "ReignnRule11/sophia-central-backend",
-      "html_url": "https://github.com/ReignnRule11/sophia-central-backend",
-      "description": "Centralized academic resource and research platform backend",
-      "language": "TypeScript",
-      "pushed_at": "2026-11-30T07:54:59Z",
-      "default_branch": "main"
-    },
-    {
       "name": "Atlas",
       "full_name": "ReignnRule11/Atlas",
       "html_url": "https://github.com/ReignnRule11/Atlas",
       "description": null,
       "language": "Python",
       "pushed_at": "2026-11-28T13:19:10Z",
-      "default_branch": "main"
-    },
-    {
-      "name": "AevumPay",
-      "full_name": "ReignnRule11/AevumPay",
-      "html_url": "https://github.com/ReignnRule11/AevumPay",
-      "description": "Intelligent tUSD8 invoice payment and settlement infrastructure on QDay Aevum Testnet.",
-      "language": "TypeScript",
-      "pushed_at": "2026-11-23T05:48:50Z",
       "default_branch": "main"
     },
     {
@@ -91,15 +73,6 @@
       "language": "Python",
       "pushed_at": "2026-11-10T16:07:52Z",
       "default_branch": "master"
-    },
-    {
-      "name": "Sophia-Central-mobile",
-      "full_name": "ReignnRule11/Sophia-Central-mobile",
-      "html_url": "https://github.com/ReignnRule11/Sophia-Central-mobile",
-      "description": "Expo React Native mobile app for Sophia Central",
-      "language": "TypeScript",
-      "pushed_at": "2026-11-05T09:06:56Z",
-      "default_branch": "main"
     }
   ]
 }
