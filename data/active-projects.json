@@ -3,21 +3,21 @@
   "visibility": "public-only",
   "projects": [
     {
+      "name": "Student-Attendance-DApp",
+      "full_name": "ReignnRule11/Student-Attendance-DApp",
+      "html_url": "https://github.com/ReignnRule11/Student-Attendance-DApp",
+      "description": "A full stack wallet-based attendance application targeting Ethereum Sepolia. ",
+      "language": "TypeScript",
+      "pushed_at": "2026-12-07T16:47:46Z",
+      "default_branch": "main"
+    },
+    {
       "name": "AevumPay",
       "full_name": "ReignnRule11/AevumPay",
       "html_url": "https://github.com/ReignnRule11/AevumPay",
       "description": "Intelligent tUSD8 invoice payment and settlement infrastructure on QDay Aevum Testnet.",
       "language": "TypeScript",
       "pushed_at": "2026-12-07T07:38:27Z",
-      "default_branch": "main"
-    },
-    {
-      "name": "Student-Attendance-DApp",
-      "full_name": "ReignnRule11/Student-Attendance-DApp",
-      "html_url": "https://github.com/ReignnRule11/Student-Attendance-DApp",
-      "description": "A full stack wallet-based attendance application targeting Ethereum Sepolia. ",
-      "language": "TypeScript",
-      "pushed_at": "2026-12-05T08:13:28Z",
       "default_branch": "main"
     },
     {
