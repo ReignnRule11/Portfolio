@@ -64,15 +64,6 @@
       "language": "TypeScript",
       "pushed_at": "2026-11-11T13:16:06Z",
       "default_branch": "main"
-    },
-    {
-      "name": "social-campaign-publisher",
-      "full_name": "ReignnRule11/social-campaign-publisher",
-      "html_url": "https://github.com/ReignnRule11/social-campaign-publisher",
-      "description": "Social Campaign Publisher Multi-platform social campaign publishing service with durable retries, webhook verification, and end-to-end monitoring.",
-      "language": "Python",
-      "pushed_at": "2026-11-10T16:07:52Z",
-      "default_branch": "master"
     }
   ]
 }
