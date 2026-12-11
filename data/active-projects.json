@@ -55,15 +55,6 @@
       "language": "Python",
       "pushed_at": "2026-11-21T16:53:23Z",
       "default_branch": "main"
-    },
-    {
-      "name": "Mini-DeFi-Vault",
-      "full_name": "ReignnRule11/Mini-DeFi-Vault",
-      "html_url": "https://github.com/ReignnRule11/Mini-DeFi-Vault",
-      "description": "A full-stack Ethereum dApp for depositing and withdrawing test ETH from a personal vault on Sepolia.",
-      "language": "TypeScript",
-      "pushed_at": "2026-11-11T13:16:06Z",
-      "default_branch": "main"
     }
   ]
 }
