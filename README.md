@@ -1,9 +1,21 @@
 # Justus Okoro
-**Systems Architect · AI Engineer · Product Builder**
+**Founder · Technology Product Leader · Systems Architect**
 
-I work at the intersection of systems architecture, applied AI, product strategy and software engineering. I build and validate technology platforms across financial infrastructure, education, health technology, mobile products and digital services.
+I lead founder-driven technology product initiatives at the intersection of product strategy, systems architecture and software engineering. I shape early-stage product direction and work across discovery, prioritisation, architecture and hands-on implementation. My projects span AI-enabled products, financial infrastructure, education, health technology, mobile products and digital services.
 
-> I don't just build features — I connect product thinking, system design and engineering execution to solve practical problems.
+> I connect product direction, systems thinking and engineering execution to turn practical problems into working technology.
+
+## Product leadership and execution
+
+My product leadership experience has primarily come through founding and developing my own early-stage technology products and startup initiatives. Across these initiatives, I have:
+
+- Contributed to product direction, priorities, business decisions and resource-allocation discussions.
+- Coordinated multidisciplinary contributors and delegated responsibilities.
+- Reviewed deliverables and managed development milestones.
+- Presented product strategies, progress updates and technical recommendations to stakeholders.
+- Connected product requirements with systems architecture and hands-on implementation.
+
+These ventures are at different stages of development, testing, deployment and early commercialisation. I do not claim unverified revenue, customer traction, enterprise adoption or production readiness. Project status below should be read alongside each repository's implementation and test evidence.
 
 ## Portfolio
 
