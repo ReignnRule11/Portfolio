@@ -80,6 +80,12 @@
         <div class="sectionhead"><h2>Selected work</h2><p>A selection of products and platforms I am building or have contributed to. Each project is labelled by its current stage rather than presented as a finished production system.</p></div>
         <div class="grid">
           <article class="card">
+            <div class="status">Challenge foundation · application features not yet implemented</div><h3>BankReady</h3>
+            <div class="meta"><span class="tag">FinTech</span><span class="tag">SME financial inclusion</span><span class="tag">FastAPI</span><span class="tag">Python</span><span class="tag">Product strategy</span></div>
+            <p>A product initiative addressing the evidence gap that makes it difficult for informal small businesses to demonstrate financial readiness. The product direction covers sales, expenses, customer credit and repayments, traceable financial summaries, document organisation and an explainable readiness checklist. The repository currently contains the product requirements, architecture, security and delivery foundation plus a minimal FastAPI health endpoint and CI. Transaction capture, persistence, authentication, document workflows and AI assistance are planned—not implemented. BankReady does not guarantee funding or certify creditworthiness.</p>
+            <div class="cardlinks"><a class="textlink" href="https://github.com/ReignnRule11/BankReady" target="_blank" rel="noreferrer">Source repository ↗</a><a class="textlink" href="https://github.com/ReignnRule11/BankReady/actions" target="_blank" rel="noreferrer">CI workflow ↗</a></div>
+          </article>
+          <article class="card">
             <div class="status">Active development</div><h3>TitanSync</h3>
             <div class="meta"><span class="tag">FinTech</span><span class="tag">Distributed systems</span><span class="tag">Offline-first</span></div>
             <p>Financial infrastructure focused on resilient transaction processing, customer balance ledgers, payment orchestration and synchronization under unreliable connectivity.</p>
@@ -104,10 +110,10 @@
             <div class="cardlinks"><a class="textlink" href="https://github.com/ReignnRule11/Apex-protocol" target="_blank" rel="noreferrer">Source repository ↗</a><a class="textlink" href="https://github.com/ReignnRule11/Apex-protocol/actions/workflows/ci.yml" target="_blank" rel="noreferrer">Rust CI workflow ↗</a></div>
           </article>
           <article class="card">
-            <div class="status">MVP / challenge project</div><h3>PulseGrid Health</h3>
-            <div class="meta"><span class="tag">HealthTech</span><span class="tag">Data engineering</span><span class="tag">Analytics</span></div>
-            <p>A population-health intelligence platform for ingesting health datasets, detecting statistical anomalies and supporting role-based review workflows with evidence-grounded insights.</p>
-            <div class="cardlinks"><a class="textlink" href="https://pulsegridhealth.vercel.app/" target="_blank" rel="noreferrer">Live platform ↗</a><a class="textlink" href="https://github.com/ReignnRule11/PulseGridHealth" target="_blank" rel="noreferrer">Source repository ↗</a></div>
+            <div class="status">Demonstration MVP · human review required · not clinically validated</div><h3>PulseGrid Health</h3>
+            <div class="meta"><span class="tag">HealthTech</span><span class="tag">Next.js / FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Statistical analytics</span><span class="tag">Multi-tenant SaaS</span></div>
+            <p>An organization-scoped population and workforce health early-warning platform. The current MVP ingests aggregate CSV/Excel observations, screens time series with a median / median absolute deviation method, records evidence-backed candidate alerts and routes them through acknowledgement, investigation and human review. It includes role-aware organization workspaces and PostgreSQL row-level security. The detector is deterministic statistical code—not a trained ML model. Optional LLM explanations are disabled by default and a live provider request is not verified. Use synthetic or explicitly authorized aggregate data only; this is not a diagnostic or clinically validated system.</p>
+            <div class="cardlinks"><a class="textlink" href="https://pulsegridhealth.vercel.app/" target="_blank" rel="noreferrer">Live platform ↗</a><a class="textlink" href="https://github.com/ReignnRule11/PulseGridHealth" target="_blank" rel="noreferrer">Source repository ↗</a><a class="textlink" href="https://github.com/ReignnRule11/PulseGridHealth/actions" target="_blank" rel="noreferrer">CI evidence ↗</a></div>
           </article>
           <article class="card">
             <div class="status">Static UI prototype · GitHub Pages deployment unverified</div><h3>MediFlow</h3>
@@ -140,10 +146,10 @@
             <div class="cardlinks"><a class="textlink" href="https://sophiscentral.vercel.app/" target="_blank" rel="noreferrer">Visit live platform ↗</a></div>
           </article>
           <article class="card">
-            <div class="status">Expanded travel utility · PWA feature development</div><h3>Timezone Clock</h3>
-            <div class="meta"><span class="tag">React</span><span class="tag">Vite</span><span class="tag">JavaScript</span><span class="tag">PWA</span><span class="tag">GPS & compass</span><span class="tag">Travel APIs</span><span class="tag">Supabase</span></div>
-            <p>A mobile-friendly world clock and travel utility with searchable IANA time zones, country and destination information, weather forecasts, indicative currency conversion, flight-search handoff, GPS guidance and device compass. Additional travel-safety tools support user-controlled photo/video capture and consent-based private evidence storage; they do not automatically dispatch evidence to authorities. The app also includes emergency information, call/data top-up options and a compact digital calendar. Google Calendar synchronization is opt-in and requires operator OAuth configuration; its live OAuth flow has not yet been verified.</p>
-            <div class="cardlinks"><a class="textlink" href="https://reignnrule11.github.io/timezone-clock/" target="_blank" rel="noreferrer">GitHub Pages app ↗</a><a class="textlink" href="https://timezone-clock-8sxyq0qnl-reignnrule11s-projects.vercel.app/" target="_blank" rel="noreferrer">Vercel project deployment ↗</a><a class="textlink" href="https://github.com/ReignnRule11/timezone-clock" target="_blank" rel="noreferrer">Source repository ↗</a><a class="textlink" href="https://github.com/ReignnRule11/timezone-clock/pulls?q=is%3Apr+is%3Amerged" target="_blank" rel="noreferrer">Merged feature work ↗</a></div>
+            <div class="status">Deployed travel PWA · offline capability with documented limits</div><h3>WAYVORAA</h3>
+            <div class="meta"><span class="tag">TravelTech</span><span class="tag">React / Vite</span><span class="tag">PWA</span><span class="tag">Supabase</span><span class="tag">Offline maps</span><span class="tag">GPS & safety</span></div>
+            <p>A mobile-first travel platform combining world clocks, destination information, weather, currency references, flight-search handoff, trip planning, a private authenticated travel-document vault, GPS/compass guidance and user-controlled safety evidence capture. The PWA caches its application shell and locally stored trip workspace; imported PMTiles and GPX route sketches support limited offline map use. Live weather, search, flight handoff, cloud sync and document access still require connectivity. Offline road routing, turn-by-turn directions, automatic rerouting and offline place-name labels are not currently provided. Browser/device sensor accuracy and offline map coverage require field validation.</p>
+            <div class="cardlinks"><a class="textlink" href="https://wayvoraa.vercel.app/" target="_blank" rel="noreferrer">WAYVORAA production app ↗</a><a class="textlink" href="https://github.com/ReignnRule11/timezone-clock" target="_blank" rel="noreferrer">Source repository ↗</a><a class="textlink" href="https://github.com/ReignnRule11/timezone-clock/actions" target="_blank" rel="noreferrer">CI & offline map workflows ↗</a></div>
           </article>
           <article class="card">
             <div class="status">QDay Aevum testnet · challenge prototype</div><h3>AevumPay</h3>
