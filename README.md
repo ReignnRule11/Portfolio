@@ -37,6 +37,17 @@ The portfolio website is the concise, visual overview. This README provides a lo
 
 A print-ready CV is available at [cv.html](https://reignnrule11.github.io/Portfolio/cv.html). Open it in a browser and use **Print / Save as PDF** to create a PDF copy. The page is static HTML and does not require a third-party document service.
 
+## Evidence highlights
+
+The following evidence points help reviewers move from a project description to implementation artefacts. They are deliberately bounded: testnet transactions are not production payments, automated tests do not replace live acceptance, and a demonstration MVP is not domain validation.
+
+- **Mini DeFi Vault:** the repository documents a successful 0.001 ETH Sepolia deposit-and-withdrawal exercise and verified contract source. [Sepolia contract activity](https://sepolia.etherscan.io/address/0x601491dace86294f9dfc3adcff3c739ae5aa4a1c) · [Source repository](https://github.com/ReignnRule11/Mini-DeFi-Vault).
+- **Student Attendance DApp:** the repository documents Foundry unit, fuzz and invariant coverage, local multi-wallet acceptance, automated web CI and Playwright smoke tests. Live two-wallet Sepolia acceptance remains outstanding. [CI workflows](https://github.com/ReignnRule11/Student-Attendance-DApp/actions) · [Source repository](https://github.com/ReignnRule11/Student-Attendance-DApp).
+- **PulseGrid Health:** the demonstration MVP implements aggregate-data ingestion, deterministic median/MAD screening, evidence-backed candidate alerts and human-review workflows with organization-scoped access. It is not clinically validated. [Source repository](https://github.com/ReignnRule11/PulseGridHealth) · [CI workflows](https://github.com/ReignnRule11/PulseGridHealth/actions).
+- **WAYVORAA:** the deployed PWA includes passwordless access, private document-vault workflows, device-local travel data, exportable offline packs and imported regional map archives. Offline road routing is not claimed. [Live product](https://wayvoraa.vercel.app/) · [Source repository](https://github.com/ReignnRule11/timezone-clock).
+
+These are implementation and validation signals, not claims of commercial traction, independent security audits, clinical validation or general production readiness.
+
 ## Selected projects
 
 Project stages are stated explicitly. A repository or preview link is not, by itself, a claim that a product is generally available or production-ready.
