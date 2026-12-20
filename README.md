@@ -51,6 +51,13 @@ A focused decision record explains why PulseGrid's initial product boundary uses
 - **[Read the product decision case study](https://reignnrule11.github.io/Portfolio/case-studies/pulsegrid-product-decision.html)**
 - **[Read the technical case study](https://reignnrule11.github.io/Portfolio/case-studies/pulsegrid-health.html)**
 
+### Product strategy case study — WAYVORAA
+
+A founder-led strategy record explains how WAYVORAA's travel-product opportunity is framed around connected trip preparation, private information and continuity under unreliable connectivity. It compares broad subscription gating, partner referrals, optional premium capabilities and transaction/listing models. The current documented posture preserves free access to essential clock, location, safety and emergency features; partner referrals remain a foundation rather than proof of commission revenue. Subscription billing, paid entitlements, business listing fees and commission settlement are not implemented. The case study separates deployed product foundations from commercial hypotheses and identifies the validation gates required before expanding monetisation.
+
+- **[Read the WAYVORAA product strategy case study](https://reignnrule11.github.io/Portfolio/case-studies/wayvoraa-product-strategy.html)**
+- **[Read the WAYVORAA product case study](https://reignnrule11.github.io/Portfolio/case-studies/wayvoraa.html)**
+
 ## Target role alignment
 
 I am targeting roles where product direction and technical execution are closely connected:
