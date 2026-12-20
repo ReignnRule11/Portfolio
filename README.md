@@ -23,6 +23,10 @@ These ventures are at different stages of development, testing, deployment and e
 
 The portfolio website is the concise, visual overview. This README provides a longer-form profile and project index.
 
+## Recruiter CV
+
+A print-ready CV is available at [cv.html](https://reignnrule11.github.io/Portfolio/cv.html). Open it in a browser and use **Print / Save as PDF** to create a PDF copy. The page is static HTML and does not require a third-party document service.
+
 ## Selected projects
 
 Project stages are stated explicitly. A repository or preview link is not, by itself, a claim that a product is generally available or production-ready.
