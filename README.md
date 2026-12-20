@@ -17,6 +17,16 @@ My product leadership experience has primarily come through founding and develop
 
 These ventures are at different stages of development, testing, deployment and early commercialisation. I do not claim unverified revenue, customer traction, enterprise adoption or production readiness. Project status below should be read alongside each repository's implementation and test evidence.
 
+## Leadership applied to product decisions
+
+The portfolio links leadership responsibilities to concrete product and engineering decisions:
+
+- **WAYVORAA:** product scope shaped around access control, private document workflows and offline use, with implemented capabilities separated from unverified live-service and routing requirements.
+- **PulseGrid Health:** product workflows connected to ingestion, statistical screening and human review, with organization-scoped access and explicit clinical-validation boundaries.
+- **Student Attendance DApp:** role-based journeys connected to backend workflows and smart-contract authorization, while automated test coverage remains distinct from outstanding live two-wallet acceptance.
+
+These examples make the decision and delivery context inspectable. They are not claims of independently verified commercial outcomes or completed release gates.
+
 ## Target role alignment
 
 I am targeting roles where product direction and technical execution are closely connected:
