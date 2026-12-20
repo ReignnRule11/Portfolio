@@ -44,6 +44,13 @@ I approach founder-led product work as a sequence of explicit decisions and vali
 
 This is a practical description of my approach across early-stage initiatives, not a claim that every project has completed every stage or achieved commercial validation.
 
+### Product decision case study — PulseGrid Health
+
+A focused decision record explains why PulseGrid's initial product boundary uses deterministic statistical screening and evidence-backed candidate alerts with authorised human review, rather than autonomous AI/ML-led health decisions. It compares the workflow trade-offs, traces the decision into detection, persistence and tenant-isolation architecture, and separates repository implementation from synthetic evaluation and domain validation. The comparison is a retrospective synthesis of the documented product baseline, not a claim of a formal controlled experiment or customer study.
+
+- **[Read the product decision case study](https://reignnrule11.github.io/Portfolio/case-studies/pulsegrid-product-decision.html)**
+- **[Read the technical case study](https://reignnrule11.github.io/Portfolio/case-studies/pulsegrid-health.html)**
+
 ## Target role alignment
 
 I am targeting roles where product direction and technical execution are closely connected:
