@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="WAYVORAA product strategy case study: prioritising traveller value, protecting essential access and evaluating sustainable monetisation against documented implementation evidence.">
+  <title>WAYVORAA — Product Strategy Case Study | Justus Okoro</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--text:#edf3fb;--muted:#a7b5c8;--line:#26364c;--accent:#69d6c4;--warn:#f4c27a;--max:980px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#1b3550 0,transparent 34%),var(--bg);color:var(--text);font:16px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 0;border-bottom:1px solid var(--line);font-weight:700}.topbar a:last-child{color:var(--accent)}
+    .hero{padding:72px 0 48px}.eyebrow,.kicker{color:var(--accent);font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.hero h1{font-size:clamp(2.5rem,7vw,4.8rem);line-height:1.05;letter-spacing:-.05em;margin:16px 0}.hero h1 span{color:var(--accent)}.lead{max-width:800px;color:var(--muted);font-size:clamp(1.05rem,2vw,1.24rem)}
+    .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}.fact,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px}.fact strong{display:block;color:var(--accent);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}.fact span{display:block;margin-top:5px}
+    section{padding:40px 0;border-top:1px solid var(--line)}h2{font-size:clamp(1.6rem,4vw,2.15rem);line-height:1.16;letter-spacing:-.03em;margin:8px 0 15px}h3{font-size:1.05rem;margin:0 0 8px}p{color:var(--muted);margin:0 0 13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card p:last-child{margin-bottom:0}
+    .steps{display:grid;gap:11px}.step{display:grid;grid-template-columns:42px 1fr;gap:13px;padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:11px}.step:before{counter-increment:step;content:counter(step,decimal-leading-zero);color:var(--accent);font-weight:850}.steps{counter-reset:step}
+    .callout{padding:15px 18px;background:var(--panel);border-left:3px solid var(--accent);border-radius:0 10px 10px 0}.callout p{margin:0}.caution{border-left-color:var(--warn)}
+    .links{display:flex;flex-wrap:wrap;gap:12px 20px}.links a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+    footer{padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:680px){.wrap{width:calc(100% - 30px)}.hero{padding:50px 0 38px}.facts,.grid{grid-template-columns:1fr}section{padding:32px 0}.topbar{align-items:flex-start;flex-direction:column}.step{grid-template-columns:30px 1fr}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar" aria-label="Case study navigation"><a href="../index.html">← Justus Okoro · Portfolio</a><a href="https://wayvoraa.vercel.app/" target="_blank" rel="noreferrer">Open WAYVORAA ↗</a></nav>
+  <main>
+    <header class="hero">
+      <div class="eyebrow">Product strategy · TravelTech · Commercial readiness</div>
+      <h1>WAYVORAA: <span>make the essential journey useful before monetising it.</span></h1>
+      <p class="lead">A founder-led product strategy case study on shaping a broad travel platform into useful workflows, prioritising for unreliable connectivity and protecting essential safety access while building a credible path to sustainable revenue.</p>
+      <div class="facts">
+        <div class="fact"><strong>My contribution</strong><span>Founder · Product direction · Systems architecture · Delivery coordination</span></div>
+        <div class="fact"><strong>Strategy focus</strong><span>Opportunity framing, feature prioritisation, access boundaries and monetisation readiness</span></div>
+        <div class="fact"><strong>Project stage</strong><span>Deployed PWA · Monetisation foundations · No subscription billing</span></div>
+      </div>
+    </header>
+
+    <section>
+      <div class="kicker">01 · Opportunity framing</div>
+      <h2>Travel is a sequence of connected jobs, not a single search.</h2>
+      <p>Travellers may need to coordinate time zones, destination information, flights, itineraries, documents, expenses, connectivity and safety information across different services. These needs become harder to manage when network access is intermittent or important information is scattered across apps, messages and files.</p>
+      <p>The product opportunity was framed as a connected travel workspace: help a traveller prepare, organise and retrieve useful trip information, while being explicit about which capabilities need a live provider and which can remain available on the device.</p>
+      <div class="callout"><p><strong>Discovery boundary:</strong> this is a product problem framing based on the feature scope and operating constraints documented in the repository. It is not a claim of completed customer interviews, market sizing, user research or validated demand.</p></div>
+    </section>
+
+    <section>
+      <div class="kicker">02 · Scope and prioritisation</div>
+      <h2>Prioritise by traveller value, operating conditions and risk.</h2>
+      <div class="grid">
+        <article class="card"><h3>Preparation and coordination</h3><p>World clocks, destination information, trip itineraries, booking references and expense records support planning and organisation. These workflows provide a coherent core rather than a collection of disconnected travel links.</p></article>
+        <article class="card"><h3>Access to personal information</h3><p>Device-local travel data and exportable Offline Travel Packs support retrieval without a live connection. Cloud trip sync and the private document vault provide account-backed capabilities when connectivity is available.</p></article>
+        <article class="card"><h3>Safety and continuity</h3><p>Emergency information, user-controlled safety reporting and offline preparation are treated as high-trust capabilities. The product keeps essential clock, location, safety and emergency features free rather than putting emergency access behind a payment gate.</p></article>
+        <article class="card"><h3>External services</h3><p>Weather, exchange rates, place search, flight-provider availability, cloud sync and document uploads depend on network access or third-party services. The interface and documentation must not imply that cached app resources make these live services work offline.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="kicker">03 · Strategic trade-offs</div>
+      <h2>Choose a model that does not undermine the core utility.</h2>
+      <div class="grid">
+        <article class="card"><h3>Option A · Gate the whole platform with a subscription</h3><p><strong>Potential benefit:</strong> recurring revenue could support ongoing development and service costs.</p><p><strong>Trade-off:</strong> gating core access would create friction for occasional travellers and could put essential safety or emergency information behind a paywall. Recurring willingness to pay has not been established.</p><p><strong>Current assessment:</strong> do not make a broad subscription gate the default model.</p></article>
+        <article class="card"><h3>Option B · Free core with partner referrals</h3><p><strong>Potential benefit:</strong> travellers can use essential planning and safety features without paying WAYVORAA; relevant provider handoffs may create a path to referral income.</p><p><strong>Trade-off:</strong> revenue depends on approved partner arrangements, attributable conversions and provider reporting—not outbound clicks alone.</p><p><strong>Current status:</strong> a referral foundation exists; verified commission revenue is not established.</p></article>
+        <article class="card"><h3>Option C · Paid premium capabilities</h3><p><strong>Potential benefit:</strong> an optional paid tier could support clearly differentiated convenience, storage or planning features without restricting essential access.</p><p><strong>Trade-off:</strong> premium value, support costs, privacy obligations and willingness to pay need validation before implementation.</p><p><strong>Current status:</strong> a future hypothesis, not an implemented plan entitlement or billing feature.</p></article>
+        <article class="card"><h3>Option D · Business listings or transaction fees</h3><p><strong>Potential benefit:</strong> commercial partnerships could expand the ecosystem over time.</p><p><strong>Trade-off:</strong> listings, payments, settlement, provider verification and dispute handling add operational complexity and trust obligations.</p><p><strong>Current status:</strong> no business listing fees, payment checkout or commission settlement are implemented.</p></article>
+      </div>
+      <div class="callout"><p><strong>Current product posture:</strong> preserve free access to essential features, maintain clearly disclosed provider handoffs and treat optional paid capabilities as a hypothesis to validate—not as an existing revenue stream.</p></div>
+    </section>
+
+    <section>
+      <div class="kicker">04 · Resource allocation</div>
+      <h2>Spend delivery effort on trust and continuity before expansion.</h2>
+      <div class="steps">
+        <div class="step"><div><h3>Make the core workflow coherent</h3><p>Connect trip organisation, saved information and relevant travel tools so the product supports a real preparation and retrieval journey.</p></div></div>
+        <div class="step"><div><h3>Protect privacy-sensitive capabilities</h3><p>Use authenticated access for cloud trip sync and private document operations; keep files in private cloud storage rather than copying them into browser-local trip data. Treat evidence sharing as a separate, explicitly approved workflow.</p></div></div>
+        <div class="step"><div><h3>Design for weak connectivity honestly</h3><p>Cache the app shell and support device-local trip data and offline packs. Keep live provider calls, cloud sync and document transfers clearly connectivity-dependent; do not claim offline turn-by-turn routing.</p></div></div>
+        <div class="step"><div><h3>Defer monetisation complexity until evidence exists</h3><p>Keep referral activity distinct from confirmed bookings and payable commissions. Require partner approval, verifiable conversion reports and a clear user benefit before expanding commercial integrations.</p></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="kicker">05 · What is implemented today?</div>
+      <h2>Separate shipped foundations from commercial assumptions.</h2>
+      <div class="grid">
+        <article class="card"><h3>Product foundations</h3><p>The repository documents a deployed PWA, account-backed cloud trip sync, a private travel document vault, local travel workspaces, exportable Offline Travel Packs, imported regional map archives and partner handoff foundations.</p></article>
+        <article class="card"><h3>Referral tracking limits</h3><p>Outbound partner clicks are counted locally in the current browser. This is not server-side analytics and does not prove bookings, conversion rates, commission eligibility, payable earnings or recognised revenue.</p></article>
+        <article class="card"><h3>Partner status</h3><p>The documented Skyscanner referral identifier is configured. Booking.com, Agoda, Hotels.com and Airbnb remain pending approval; direct search links are not represented as approved affiliate integrations.</p></article>
+        <article class="card"><h3>Billing status</h3><p>No payment checkout, subscription billing, business listing fees or commission settlement are implemented. There are no verified paid plans or subscription entitlements to describe.</p></article>
+      </div>
+      <div class="callout caution" style="margin-top:14px"><p><strong>Commercial evidence limit:</strong> the current repository describes monetisation infrastructure and product capabilities, not revenue performance. A deployed product and a configured referral link are not evidence of paying customers or partner commissions.</p></div>
+    </section>
+
+    <section>
+      <div class="kicker">06 · Validation and next decision gates</div>
+      <h2>What should be proven before introducing paid plans?</h2>
+      <div class="grid">
+        <article class="card"><h3>Problem and usage validation</h3><p>Identify priority traveller segments, observe repeated workflows and test whether the connected workspace solves a meaningful problem better than separate tools.</p></article>
+        <article class="card"><h3>Partner economics</h3><p>Secure partner approval, verify tracking links and reconcile provider conversion reports. Measure attributable bookings and approved commissions rather than treating clicks as revenue.</p></article>
+        <article class="card"><h3>Premium value test</h3><p>Test demand for specific optional capabilities and willingness to pay. Define the free-versus-paid boundary without restricting emergency and safety access.</p></article>
+        <article class="card"><h3>Operational readiness</h3><p>Establish support, privacy, retention, security, incident response and service-cost assumptions before adding billing, paid entitlements or broader partner operations.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="kicker">07 · Product leadership reflection</div>
+      <h2>Commercial ambition must follow user value and operating evidence.</h2>
+      <p>My role has been to shape product direction, connect the user workflows to architecture and delivery priorities, and make the boundaries visible. The central strategic judgement is to avoid monetising access to essential utility before the product has demonstrated differentiated value and a sustainable operating model.</p>
+      <p>The next meaningful business milestone is not simply adding a checkout page. It is validating the highest-value traveller workflows, securing measurable partner economics and testing whether an optional premium capability solves a problem users will pay to have solved.</p>
+    </section>
+
+    <section>
+      <div class="kicker">08 · Inspect the evidence</div>
+      <h2>Product and implementation artefacts.</h2>
+      <div class="links">
+        <a href="https://github.com/ReignnRule11/timezone-clock" target="_blank" rel="noreferrer">Source repository ↗</a>
+        <a href="https://github.com/ReignnRule11/timezone-clock/blob/main/README.md" target="_blank" rel="noreferrer">Feature and monetisation documentation ↗</a>
+        <a href="https://github.com/ReignnRule11/timezone-clock/blob/main/docs/OFFLINE_MAPS.md" target="_blank" rel="noreferrer">Offline map limitations ↗</a>
+        <a href="https://wayvoraa.vercel.app/" target="_blank" rel="noreferrer">Live application ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer><span>© 2026 Justus Okoro</span><span>Founder · Technology Product Leader · Systems Architect</span></footer>
+</div>
+</body>
+</html>
