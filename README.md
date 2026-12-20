@@ -17,6 +17,16 @@ My product leadership experience has primarily come through founding and develop
 
 These ventures are at different stages of development, testing, deployment and early commercialisation. I do not claim unverified revenue, customer traction, enterprise adoption or production readiness. Project status below should be read alongside each repository's implementation and test evidence.
 
+## Target role alignment
+
+I am targeting roles where product direction and technical execution are closely connected:
+
+- **AI Product Manager:** AI product discovery, problem framing, prioritisation, human-centred workflows and coordinated engineering delivery.
+- **Technology Product Lead:** product strategy, milestone management, cross-functional coordination, deliverable review and stakeholder communication.
+- **Systems Architect:** system boundaries, API and data flows, integration choices, security-conscious design and resilience under operating constraints.
+
+These are target contribution areas, not claims of previous employment under each title. My documented experience is presented through founder-led product initiatives, employment and the linked project evidence.
+
 ## Portfolio
 
 **Portfolio website:** https://reignnrule11.github.io/Portfolio/
