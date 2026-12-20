@@ -32,6 +32,7 @@ Project stages are stated explicitly. A repository or preview link is not, by it
 | [TitanSync](https://github.com/ReignnRule11/Titansync-) | FinTech / infrastructure | Active development | Customer balance ledgers, transaction integrity, payment orchestration and resilient synchronization |
 | [PulseGrid Health](https://github.com/ReignnRule11/PulseGridHealth) | HealthTech / data | MVP and challenge development | Health-data ingestion, statistical anomaly detection and role-based review workflows |
 | [Student Attendance DApp](https://github.com/ReignnRule11/Student-Attendance-DApp) | Web3 / EdTech | Deployed on Ethereum Sepolia testnet | Wallet-based attendance, instructor authorization, timed sessions, EIP-712 signed QR authorizations and duplicate-attendance prevention |
+| [Mini DeFi Vault](https://github.com/ReignnRule11/Mini-DeFi-Vault) | Web3 / FinTech learning project | Deployed on Ethereum Sepolia testnet | Personal ETH deposit/withdrawal accounting, wallet integration and contract-level re-entrancy protection |
 | [NeuroLearn](https://neurolearntechnologies.lovable.app/) | AI / EdTech | Product development | Adaptive learning, AI tutoring concepts and mobile/offline-first education |
 | [Univox](https://github.com/ReignnRule11/Univoxx) | SaaS / collaboration | Engineering project | Secure collaboration workflows, platform services and role boundaries |
 | [Sophis Central](https://github.com/ReignnRule11/Sophia-Central-mobile) | Mobile / EdTech | Mobile product development | Student and lecturer experiences, authentication and account recovery |
@@ -52,6 +53,13 @@ The contract is deployed on Ethereum Sepolia testnet, and the frontend is publis
 - **GitHub Pages PWA:** https://reignnrule11.github.io/Student-Attendance-DApp/
 - **Source repository:** https://github.com/ReignnRule11/Student-Attendance-DApp
 - **Sepolia contract:** https://sepolia.etherscan.io/address/0x66d5E20AFEA78C97BefC47FaCd462D93b888C703
+
+### Mini DeFi Vault — personal testnet ETH accounting
+A React and TypeScript dApp connects to a Solidity vault deployed on Ethereum Sepolia. The contract records per-wallet deposits, limits withdrawals to each wallet's recorded balance and uses OpenZeppelin ReentrancyGuard. The client uses viem for wallet connection, Sepolia network checks, contract reads/writes and transaction receipt handling. The repository documents Foundry coverage, a verified Sepolia contract and a successful deposit/withdrawal exercise. This is an educational, unaudited testnet project, not a real-money product.
+
+- **Engineering case study:** https://reignnrule11.github.io/Portfolio/case-studies/mini-defi-vault.html
+- **Live testnet demo:** https://reignnrule11.github.io/Mini-DeFi-Vault/
+- **Source repository:** https://github.com/ReignnRule11/Mini-DeFi-Vault
 
 ### NeuroLearn — adaptive learning
 An AI-enabled education product direction intended to adapt learning experiences to individual learners. Product themes include personalized learning paths, tutoring support, multilingual access and offline-first delivery for constrained connectivity.
