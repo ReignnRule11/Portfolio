@@ -37,7 +37,7 @@
   <div class="wrap">
     <nav class="nav" aria-label="Main navigation">
       <a class="brand" href="#top">JUSTUS OKORO</a>
-      <div class="navlinks"><a href="#founder">Founder</a><a href="#leadership">Leadership</a><a href="#engineering">Engineering</a><a href="#work">Selected work</a><a href="#active-development">Active development</a><a href="#about">About</a><a href="#capabilities">Capabilities</a><a href="./cv.html">CV</a><a href="#contact">Contact</a><button class="install-btn" id="install-app" type="button" hidden>Install app</button></div>
+      <div class="navlinks"><a href="#founder">Founder</a><a href="#leadership">Leadership</a><a href="#evidence">Evidence</a><a href="#engineering">Engineering</a><a href="#work">Selected work</a><a href="#active-development">Active development</a><a href="#about">About</a><a href="#capabilities">Capabilities</a><a href="./cv.html">CV</a><a href="#contact">Contact</a><button class="install-btn" id="install-app" type="button" hidden>Install app</button></div>
     </nav>
     <main id="top">
       <header class="hero">
@@ -142,6 +142,37 @@
         <div class="stack" aria-label="Full-stack engineering technologies">
           <span>React</span><span>Next.js</span><span>TypeScript</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>Python</span><span>FastAPI</span><span>Node.js</span><span>REST APIs</span><span>PostgreSQL</span><span>Supabase</span><span>Git</span><span>GitHub Actions</span><span>CI/CD</span><span>Vercel</span><span>Responsive web applications</span><span>Progressive Web Apps</span><span>Automated testing</span><span>Role-based access control</span>
         </div>
+      </section>
+
+      <section id="evidence" aria-labelledby="evidence-title">
+        <div class="sectionhead"><h2 id="evidence-title">Evidence from the work</h2><p>Concrete implementation and validation signals, with direct paths to the source. Each item states its current boundary.</p></div>
+        <div class="grid">
+          <article class="card">
+            <div class="status">Testnet transaction evidence</div>
+            <h3>Mini DeFi Vault</h3>
+            <p>Documented a successful 0.001 ETH Sepolia deposit-and-withdrawal cycle, with verified contract source and a React/TypeScript client. This is educational, unaudited testnet software—not a real-money product.</p>
+            <div class="cardlinks"><a class="textlink" href="https://sepolia.etherscan.io/address/0x601491dace86294f9dfc3adcff3c739ae5aa4a1c" target="_blank" rel="noreferrer">Contract activity ↗</a><a class="textlink" href="https://eth-sepolia.blockscout.com/address/0x601491dace86294f9dfc3adcff3c739ae5aa4a1c" target="_blank" rel="noreferrer">Verified source ↗</a><a class="textlink" href="https://github.com/ReignnRule11/Mini-DeFi-Vault" target="_blank" rel="noreferrer">Repository ↗</a></div>
+          </article>
+          <article class="card">
+            <div class="status">Automated test coverage · live acceptance pending</div>
+            <h3>Student Attendance DApp</h3>
+            <p>The repository documents Foundry unit, fuzz and invariant coverage, local multi-wallet acceptance tests, automated web CI and Playwright smoke tests. Live two-wallet Sepolia acceptance remains an explicit outstanding gate.</p>
+            <div class="cardlinks"><a class="textlink" href="https://github.com/ReignnRule11/Student-Attendance-DApp/actions" target="_blank" rel="noreferrer">CI workflows ↗</a><a class="textlink" href="https://github.com/ReignnRule11/Student-Attendance-DApp" target="_blank" rel="noreferrer">Source repository ↗</a></div>
+          </article>
+          <article class="card">
+            <div class="status">Demonstration MVP · human review required</div>
+            <h3>PulseGrid Health</h3>
+            <p>Implements aggregate-data ingestion, deterministic median/MAD screening, evidence-backed candidate alerts and human-review workflows with organization-scoped access controls. It is not clinically validated.</p>
+            <div class="cardlinks"><a class="textlink" href="https://github.com/ReignnRule11/PulseGridHealth/actions" target="_blank" rel="noreferrer">CI evidence ↗</a><a class="textlink" href="https://github.com/ReignnRule11/PulseGridHealth" target="_blank" rel="noreferrer">Source repository ↗</a><a class="textlink" href="./case-studies/pulsegrid-health.html">Case study ↗</a></div>
+          </article>
+          <article class="card">
+            <div class="status">Deployed PWA · offline boundaries documented</div>
+            <h3>WAYVORAA</h3>
+            <p>Combines passwordless account access, a private document-vault workflow and device-local travel data with exportable offline packs and imported regional map archives. Live services and offline road routing remain network-dependent or unsupported.</p>
+            <div class="cardlinks"><a class="textlink" href="https://wayvoraa.vercel.app/" target="_blank" rel="noreferrer">Live product ↗</a><a class="textlink" href="https://github.com/ReignnRule11/timezone-clock/blob/main/docs/OFFLINE_MAPS.md" target="_blank" rel="noreferrer">Offline map notes ↗</a><a class="textlink" href="https://github.com/ReignnRule11/timezone-clock" target="_blank" rel="noreferrer">Source repository ↗</a></div>
+          </article>
+        </div>
+        <p style="color:var(--muted);font-size:.9rem;margin-top:16px">These are project-specific evidence points, not claims of commercial traction, independent security audits, clinical validation or general production readiness.</p>
       </section>
 
       <section id="work">
