@@ -62,6 +62,20 @@ An engineering project exploring multi-user collaboration, secure access boundar
 ### Sophis Central — mobile education workflows
 A React Native / Expo mobile product with student and lecturer journeys, authentication, registration and account recovery. See the repository for current build and release status.
 
+## Full-stack engineering profile
+
+I build and connect the main layers of web products: responsive frontend experiences, backend APIs and workflows, relational data services, identity/access boundaries and cloud deployment. The strongest project evidence is documented in the linked case studies rather than inferred from a technology list.
+
+| Engineering area | Demonstrated project evidence |
+|---|---|
+| Frontend applications | React and TypeScript in Mini DeFi Vault; Next.js and TypeScript in Student Attendance DApp and PulseGrid Health |
+| Backend services and APIs | FastAPI and Python services in PulseGrid Health; backend organization/session workflows and API integration in Student Attendance DApp |
+| Data and access control | PostgreSQL-backed PulseGrid workflows, organization-scoped access and documented tenant-isolation safeguards; Supabase-backed WAYVORAA account and document-vault workflows |
+| Cloud delivery and engineering practice | Vercel deployments, GitHub Actions, automated tests and project-specific release gates documented in the repositories |
+| Product integration | Wallet-connected Web3 workflows, PWA delivery, offline app-shell support and third-party service integration |
+
+The portfolio distinguishes technologies used in deployed or tested projects from broader areas of ongoing development. Project case studies document the actual architecture, contribution, test evidence and outstanding release gates. They do not imply that every project is production-ready or independently audited.
+
 ## Technical focus
 
 - **Languages:** Python, TypeScript, JavaScript, SQL
