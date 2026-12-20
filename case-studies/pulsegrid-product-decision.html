@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="PulseGrid Health product decision case study: choosing transparent statistical screening and accountable human review over autonomous health decisions.">
+  <title>PulseGrid Health — Product Decision Case Study | Justus Okoro</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--text:#edf3fb;--muted:#a7b5c8;--line:#26364c;--accent:#69d6c4;--warn:#f4c27a;--max:980px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#1b3550 0,transparent 34%),var(--bg);color:var(--text);font:16px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 0;border-bottom:1px solid var(--line);font-weight:700}.topbar a:last-child{color:var(--accent)}
+    .hero{padding:72px 0 48px}.eyebrow,.kicker{color:var(--accent);font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.hero h1{font-size:clamp(2.5rem,7vw,4.8rem);line-height:1.05;letter-spacing:-.05em;margin:16px 0}.hero h1 span{color:var(--accent)}.lead{max-width:800px;color:var(--muted);font-size:clamp(1.05rem,2vw,1.24rem)}
+    .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}.fact,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px}.fact strong{display:block;color:var(--accent);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}.fact span{display:block;margin-top:5px}
+    section{padding:40px 0;border-top:1px solid var(--line)}h2{font-size:clamp(1.6rem,4vw,2.15rem);line-height:1.16;letter-spacing:-.03em;margin:8px 0 15px}h3{font-size:1.05rem;margin:0 0 8px}p{color:var(--muted);margin:0 0 13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card p:last-child{margin-bottom:0}
+    .steps{display:grid;gap:11px}.step{display:grid;grid-template-columns:42px 1fr;gap:13px;padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:11px}.step:before{counter-increment:step;content:counter(step,decimal-leading-zero);color:var(--accent);font-weight:850}.steps{counter-reset:step}
+    .callout{padding:15px 18px;background:var(--panel);border-left:3px solid var(--accent);border-radius:0 10px 10px 0}.callout p{margin:0}.caution{border-left-color:var(--warn)}
+    .links{display:flex;flex-wrap:wrap;gap:12px 20px}.links a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+    footer{padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:680px){.wrap{width:calc(100% - 30px)}.hero{padding:50px 0 38px}.facts,.grid{grid-template-columns:1fr}section{padding:32px 0}.topbar{align-items:flex-start;flex-direction:column}.step{grid-template-columns:30px 1fr}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar" aria-label="Case study navigation"><a href="../index.html">← Justus Okoro · Portfolio</a><a href="./pulsegrid-health.html">Read technical case study ↗</a></nav>
+  <main>
+    <header class="hero">
+      <div class="eyebrow">Product decision · HealthTech · Responsible analytics</div>
+      <h1>PulseGrid Health: <span>why the signal must not become the decision.</span></h1>
+      <p class="lead">A product and architecture decision about where automation should stop: use transparent statistical screening to surface unusual aggregate patterns, preserve the evidence behind each candidate and leave investigation and disposition with authorised people.</p>
+      <div class="facts">
+        <div class="fact"><strong>My contribution</strong><span>Co-founder · Product direction · Systems architecture · Engineering coordination</span></div>
+        <div class="fact"><strong>Decision focus</strong><span>Detection method, human authority, evidence provenance and tenant boundaries</span></div>
+        <div class="fact"><strong>Project stage</strong><span>Demonstration MVP · Not clinically validated</span></div>
+      </div>
+    </header>
+
+    <section>
+      <div class="kicker">01 · The product problem</div>
+      <h2>A dashboard alone does not close the operational loop.</h2>
+      <p>Aggregate community and workforce observations can sit in spreadsheets and periodic reports. Teams still need to determine whether a change is unusual, understand which source and baseline support that signal, assign someone to investigate and preserve the reason for the final disposition.</p>
+      <p>The product problem was therefore framed as a workflow problem—not simply a charting problem: move from authorised aggregate input to a traceable human review without implying that a statistical deviation proves a health event.</p>
+    </section>
+
+    <section>
+      <div class="kicker">02 · The decision</div>
+      <h2>Build a review-support system, not an autonomous health decision-maker.</h2>
+      <div class="callout"><p><strong>Decision:</strong> make deterministic, explainable screening the first-line mechanism; store the baseline and detector context with every candidate; require an authorised human review workflow for investigation, response and resolution.</p></div>
+      <p style="margin-top:15px">This is a retrospective synthesis of the product requirements and implemented repository baseline. It describes the design choices reflected in the artefacts; it is not a claim that a formal controlled product experiment or customer study compared these options.</p>
+    </section>
+
+    <section>
+      <div class="kicker">03 · Options and trade-offs</div>
+      <h2>Choose the smallest defensible automation boundary.</h2>
+      <div class="grid">
+        <article class="card"><h3>Option A · Dashboard and manual comparison</h3><p><strong>Benefit:</strong> simple to understand and avoids automated anomaly claims.</p><p><strong>Cost:</strong> leaves repeated baseline comparison, signal triage and review coordination fragmented across people and tools.</p><p><strong>Assessment:</strong> useful as a reporting layer, but it does not address the full job-to-be-done.</p></article>
+        <article class="card"><h3>Option B · AI/ML-led prediction and automated action</h3><p><strong>Benefit:</strong> could eventually model more complex patterns or assist with explanation.</p><p><strong>Cost:</strong> requires representative labelled data, domain validation, monitoring and a defensible failure model; opaque outputs could be mistaken for diagnoses or confirmed events.</p><p><strong>Assessment:</strong> disproportionate and unsafe as the initial decision authority.</p></article>
+        <article class="card"><h3>Option C · Statistical screening plus human review</h3><p><strong>Benefit:</strong> deterministic, inspectable baseline comparison can create candidate signals while preserving human authority and an auditable response trail.</p><p><strong>Cost:</strong> simpler methods can miss complex patterns, depend on data quality and need context-sensitive thresholds and qualified review.</p><p><strong>Assessment:</strong> selected as the current MVP boundary; it is a screening aid, not a validated prediction system.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="kicker">04 · How the decision appears in the system</div>
+      <h2>Make every candidate explainable and reviewable.</h2>
+      <div class="steps">
+        <div class="step"><div><h3>Validate aggregate input</h3><p>Accept structured community or workforce observations, validate fields and provenance, detect duplicates and apply workforce cohort suppression. Individual-level patient or employee records are outside the product boundary.</p></div></div>
+        <div class="step"><div><h3>Compare only with preceding history</h3><p>The detector evaluates an observation against the preceding history for the same organisation, group and indicator. The documented defaults use at least six historical observations, up to the preceding 26 observations and a robust-score threshold of 3.5.</p></div></div>
+        <div class="step"><div><h3>Persist the evidence</h3><p>Candidate records retain baseline information, score when calculable, history count, threshold, reason and detector version. Insufficient or zero-dispersion history must not be disguised as a confident score.</p></div></div>
+        <div class="step"><div><h3>Route to an authorised reviewer</h3><p>Role boundaries separate data operations from review authority. Reviewers acknowledge candidates, investigate, record findings and response actions, resolve with rationale and retain the audit history.</p></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="kicker">05 · Architecture consequences</div>
+      <h2>The product decision shaped the trust boundaries.</h2>
+      <div class="grid">
+        <article class="card"><h3>Deterministic detection service</h3><p>Median / median absolute deviation screening is implemented as statistical code, not a trained ML model. This makes the current method reproducible and inspectable, while limiting what the product can responsibly claim.</p></article>
+        <article class="card"><h3>Evidence-first persistence</h3><p>Observations, detection results, candidate alerts, investigations, response actions and audit events are separate records. This supports reconstruction of what was observed and how a reviewer handled it.</p></article>
+        <article class="card"><h3>Tenant isolation below the UI</h3><p>Organisation membership and role checks are enforced in the API and reinforced by PostgreSQL row-level security. Production operation still depends on a restricted database role without superuser or BYPASSRLS privileges.</p></article>
+        <article class="card"><h3>AI kept optional and downstream</h3><p>An optional explanation adapter is designed to consume existing aggregate evidence; it is not the detector or decision-maker. It is disabled by default, and successful live provider inference has not been verified.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="kicker">06 · What evidence supports the choice?</div>
+      <h2>Implementation evidence is not domain validation.</h2>
+      <div class="grid">
+        <article class="card"><h3>Repository implementation</h3><p>The codebase documents aggregate ingestion and validation, deterministic median/MAD screening, evidence-backed candidates, organisation roles and tenant controls, plus acknowledgement, investigation, findings, response actions, resolution and audit history.</p></article>
+        <article class="card"><h3>Engineering evaluation</h3><p>A reproducible synthetic-data generator and chronological evaluation script report confusion counts, precision, recall, F1, false alerts per group-week and mean detection delay against deliberately planted changes.</p></article>
+      </div>
+      <div class="callout caution" style="margin-top:14px"><p><strong>Interpretation limit:</strong> synthetic evaluation is an engineering comparison on generated scenarios, not a field trial, clinical validation, epidemiological validation or estimate of real-world performance. It does not establish that the detector is fit for operational health decisions.</p></div>
+    </section>
+
+    <section>
+      <div class="kicker">07 · Remaining risks and release gates</div>
+      <h2>What must be true before broader use?</h2>
+      <div class="grid">
+        <article class="card"><h3>Data and method validation</h3><p>Validate data quality, reporting delays, changing denominators, missing periods, confounders, thresholds and suppression rules with qualified domain partners using authorised data.</p></article>
+        <article class="card"><h3>Security and privacy assurance</h3><p>Complete independent security and privacy review, verify restricted database-role provisioning, and implement operational controls for rate limiting, account recovery, session revocation, retention and incident response.</p></article>
+        <article class="card"><h3>Operational acceptance</h3><p>Verify hosted API routing, readiness, browser authentication and cookie behaviour, then pass end-to-end acceptance for ingestion, screening and review in the deployed environment.</p></article>
+        <article class="card"><h3>Commercial readiness</h3><p>Validate buyer demand and willingness to pay. Subscription billing, plan entitlements, customer onboarding and support operations remain future requirements—not implemented capabilities.</p></article>
+      </div>
+      <p style="margin-top:15px">Until these gates are satisfied, PulseGrid remains a demonstration MVP for synthetic or explicitly authorised aggregate data. It is not an EMR, diagnostic service, outbreak declaration tool, clinical prediction model or certified health-data system.</p>
+    </section>
+
+    <section>
+      <div class="kicker">08 · Product leadership reflection</div>
+      <h2>The product judgement is in the boundary, not the algorithm alone.</h2>
+      <p>My contribution was to help frame the product around the operational job, prioritise a defensible first workflow, connect the decision to the data and access architecture, coordinate implementation and keep validation limits visible. The central trade-off was to automate repetitive screening without automating authority over health-related conclusions.</p>
+      <p>This approach keeps the product useful enough to test while making its limitations explicit. The next meaningful milestone is not adding a more impressive AI label; it is validating data assumptions and the complete review workflow with qualified partners in a controlled setting.</p>
+    </section>
+
+    <section>
+      <div class="kicker">09 · Inspect the evidence</div>
+      <h2>Product, architecture and evaluation artefacts.</h2>
+      <div class="links">
+        <a href="./pulsegrid-health.html">Technical case study ↗</a>
+        <a href="https://github.com/ReignnRule11/PulseGridHealth" target="_blank" rel="noreferrer">Source repository ↗</a>
+        <a href="https://github.com/ReignnRule11/PulseGridHealth/blob/main/docs/PRD.md" target="_blank" rel="noreferrer">Product requirements ↗</a>
+        <a href="https://github.com/ReignnRule11/PulseGridHealth/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noreferrer">Architecture ↗</a>
+        <a href="https://github.com/ReignnRule11/PulseGridHealth/blob/main/docs/EVALUATION.md" target="_blank" rel="noreferrer">Synthetic evaluation method ↗</a>
+        <a href="https://github.com/ReignnRule11/PulseGridHealth/actions" target="_blank" rel="noreferrer">CI workflows ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer><span>© 2026 Justus Okoro</span><span>Founder · Technology Product Leader · Systems Architect</span></footer>
+</div>
+</body>
+</html>
