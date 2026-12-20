@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Mini DeFi Vault engineering case study: React, TypeScript, viem, Solidity, Foundry and a verified Ethereum Sepolia deposit and withdrawal test cycle.">
+  <title>Mini DeFi Vault — Engineering Case Study | Justus Okoro</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--text:#edf3fb;--muted:#a7b5c8;--line:#26364c;--accent:#69d6c4;--warn:#f4c27a;--max:1040px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#1b3550 0,transparent 34%),var(--bg);color:var(--text);font:16px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font-weight:700}.topbar a:last-child{color:var(--accent)}
+    .hero{padding:76px 0 54px}.eyebrow,.kicker{color:var(--accent);font-size:.76rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.hero h1{font-size:clamp(2.7rem,7vw,5rem);line-height:1.04;letter-spacing:-.055em;margin:16px 0}.hero h1 span{color:var(--accent)}.lead{max-width:810px;color:var(--muted);font-size:clamp(1.08rem,2vw,1.28rem)}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btn{display:inline-flex;padding:10px 16px;border-radius:8px;border:1px solid var(--line);font-weight:750}.btn.primary{background:var(--accent);color:#07131c;border-color:var(--accent)}
+    .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 0}.fact{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}.fact strong{display:block;font-size:.78rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}.fact span{display:block;margin-top:4px;font-size:.93rem}
+    section{padding:46px 0;border-top:1px solid var(--line)}h2{font-size:clamp(1.65rem,4vw,2.25rem);line-height:1.15;letter-spacing:-.035em;margin:8px 0 16px}h3{font-size:1.08rem;margin:0 0 8px}p{margin:0 0 14px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,var(--panel),#0f1929);border:1px solid var(--line);border-radius:13px;padding:20px;min-width:0}.card p:last-child{margin-bottom:0}.tagrow{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}.tag{font-size:.76rem;color:#c7d5e8;border:1px solid #34465e;border-radius:99px;padding:3px 9px}
+    .steps{counter-reset:step;display:grid;gap:12px}.step{display:grid;grid-template-columns:42px 1fr;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.step:before{counter-increment:step;content:counter(step,decimal-leading-zero);color:var(--accent);font-weight:850;font-size:1.05rem}.step p{margin:0}
+    .callout{border-left:3px solid var(--accent);padding:14px 18px;background:var(--panel);border-radius:0 10px 10px 0;margin-top:18px}.callout p{margin:0}
+    .limits{display:grid;grid-template-columns:1fr 1fr;gap:12px}.limit{padding:16px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}.limit strong{display:block;margin-bottom:6px}.limit.good strong{color:var(--accent)}.limit.caution strong{color:var(--warn)}
+    .links{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:16px}.links a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:4px}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere;color:#d9e7f5}
+    footer{padding:28px 0 42px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:700px){.wrap{width:calc(100% - 30px)}.hero{padding:52px 0 40px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.limits{grid-template-columns:1fr}section{padding:36px 0}.topbar{align-items:flex-start;flex-direction:column}.step{grid-template-columns:32px 1fr}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body><div class="wrap">
+<nav class="topbar" aria-label="Case study navigation"><a href="../index.html">← Justus Okoro · Portfolio</a><a href="https://github.com/ReignnRule11/Mini-DeFi-Vault" target="_blank" rel="noreferrer">Source repository ↗</a></nav>
+<main>
+<header class="hero">
+<div class="eyebrow">Engineering case study · FinTech learning project · Ethereum</div>
+<h1>Mini DeFi Vault: <span>accounting each user's test ETH at the contract boundary.</span></h1>
+<p class="lead">A small wallet-connected dApp that pairs a React and TypeScript interface with a Solidity vault on Ethereum Sepolia. The project focuses on a narrow but important engineering problem: maintain per-wallet deposit accounting, allow users to withdraw only their own recorded balance, and make transaction state visible in the browser.</p>
+<div class="actions"><a class="btn primary" href="https://reignnrule11.github.io/Mini-DeFi-Vault/" target="_blank" rel="noreferrer">Open GitHub Pages demo ↗</a><a class="btn" href="https://github.com/ReignnRule11/Mini-DeFi-Vault" target="_blank" rel="noreferrer">Inspect source repository ↗</a></div>
+<div class="facts">
+<div class="fact"><strong>Role</strong><span>Product scope · Contract implementation · Frontend integration</span></div>
+<div class="fact"><strong>Frontend</strong><span>React · TypeScript · Vite · viem</span></div>
+<div class="fact"><strong>Contract</strong><span>Solidity 0.8.24 · Foundry · OpenZeppelin</span></div>
+<div class="fact"><strong>Stage</strong><span>Sepolia testnet · source verified · test cycle recorded</span></div>
+</div>
+</header>
+<section><div class="kicker">01 · Engineering problem</div><h2>A vault needs consistent accounting, not just two buttons.</h2>
+<p>A deposit-and-withdraw interface is only trustworthy when the contract maintains a clear relationship between each user's recorded balance and the ETH held by the contract. The browser must also distinguish a wallet connection from a confirmed transaction, detect network or account changes, and avoid presenting stale balances as current.</p>
+<p>The project deliberately keeps the scope narrow: one personal vault, native test ETH, wallet-authorized transactions and per-address accounting. It does not implement lending, yield, pooled investment strategies, token swaps or a general-purpose DeFi protocol.</p></section>
+<section><div class="kicker">02 · System architecture</div><h2>Two application layers with a clear trust boundary.</h2>
+<div class="grid">
+<article class="card"><h3>React + TypeScript client</h3><p>Vite serves a responsive browser interface. React state holds the selected account, entered amount, displayed user balance, total deposits, busy state and transaction feedback.</p></article>
+<article class="card"><h3>Wallet and RPC integration</h3><p>viem creates a public Sepolia client for contract reads and receipt waits, and a wallet client backed by the injected browser provider for account access and transaction signing.</p></article>
+<article class="card"><h3>Solidity vault</h3><p>The deployed MiniVault stores a mapping of wallet addresses to balances and a total-deposit counter. Contract checks enforce positive amounts and user-owned withdrawal limits.</p></article>
+<article class="card"><h3>Build and release pipeline</h3><p>GitHub Actions runs the TypeScript/Vite build and Foundry build/test suite. Separate workflows publish the frontend, deploy the testnet contract and verify the existing contract source.</p></article>
+</div>
+<div class="tagrow"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">viem</span><span class="tag">Solidity</span><span class="tag">Foundry</span><span class="tag">OpenZeppelin</span><span class="tag">GitHub Actions</span></div>
+</section>
+<section><div class="kicker">03 · End-to-end transaction workflow</div><h2>From wallet connection to a confirmed balance refresh.</h2>
+<div class="steps">
+<div class="step"><div><h3>Connect and check the network</h3><p>The client requests wallet access, reads the active chain ID and asks the wallet to switch to Sepolia when required. It then creates a viem wallet client for the connected account.</p></div></div>
+<div class="step"><div><h3>Read user and vault state</h3><p>A public client reads <code>getBalance(account)</code> and <code>totalDeposits()</code> in parallel. Values are formatted from wei for display.</p></div></div>
+<div class="step"><div><h3>Validate before submitting</h3><p>The interface rejects non-positive or non-numeric amounts, rechecks the active account and chain, and verifies that contract bytecode exists at the configured address before sending a transaction.</p></div></div>
+<div class="step"><div><h3>Submit a wallet-authorized action</h3><p>Deposit calls <code>deposit()</code> with native ETH value. Withdrawal calls <code>withdraw(amount)</code>. Both actions are signed by the user's wallet; the application does not hold private keys.</p></div></div>
+<div class="step"><div><h3>Wait for the receipt and refresh</h3><p>The UI waits for the transaction receipt, checks that it succeeded, then refreshes the wallet balance and total deposits. A reverted or failed request is shown as an error rather than a successful update.</p></div></div>
+</div></section>
+<section><div class="kicker">04 · Contract invariants and security controls</div><h2>Keep ownership and re-entrancy rules on-chain.</h2>
+<div class="grid">
+<article class="card"><h3>Per-wallet accounting</h3><p><code>balances[msg.sender]</code> tracks each wallet's recorded deposits. A caller cannot withdraw more than its own balance, and one user's balance cannot be spent by another wallet.</p></article>
+<article class="card"><h3>Consistent aggregate accounting</h3><p><code>totalDeposits</code> is incremented on deposit and decremented on withdrawal. The tests assert that the contract's ETH balance remains equal to the aggregate recorded deposits through normal flows.</p></article>
+<article class="card"><h3>Checks-effects-interactions</h3><p>Withdrawal validates the amount and user balance, updates accounting before transferring ETH, and reverts if the transfer fails.</p></article>
+<article class="card"><h3>Re-entrancy guard</h3><p>OpenZeppelin <code>ReentrancyGuard</code> protects the withdrawal entry point. A dedicated test contract attempts a nested withdrawal and confirms that the re-entry is blocked.</p></article>
+</div>
+<div class="callout"><p><strong>Security boundary:</strong> these controls and tests demonstrate the intended implementation behaviour; they are not an independent audit or a guarantee against all smart-contract risks.</p></div>
+</section>
+<section><div class="kicker">05 · Verification and delivery evidence</div><h2>Separate automated checks from recorded testnet activity.</h2>
+<div class="grid">
+<article class="card"><h3>Foundry test coverage</h3><p>The test suite covers deposits, withdrawals, event emission, per-user balance isolation, unauthorized and over-balance withdrawals, zero-value rejection and re-entrancy blocking.</p><p><a href="https://github.com/ReignnRule11/Mini-DeFi-Vault/blob/main/test/MiniVault.t.sol" target="_blank" rel="noreferrer">Inspect contract tests ↗</a></p></article>
+<article class="card"><h3>Continuous integration</h3><p>The GitHub Actions workflow installs dependencies, runs the frontend TypeScript/Vite production build, builds the Solidity contracts and runs Foundry tests on pushes and pull requests to main.</p><p><a href="https://github.com/ReignnRule11/Mini-DeFi-Vault/actions/workflows/ci.yml" target="_blank" rel="noreferrer">View CI workflow ↗</a></p></article>
+<article class="card"><h3>Verified Sepolia contract</h3><p>The deployed MiniVault address is recorded as <code>0x601491dace86294f9dfc3adcff3c739ae5aa4a1c</code>. Blockscout records verified source with Solidity 0.8.24 and optimizer enabled with 200 runs.</p><p><a href="https://eth-sepolia.blockscout.com/address/0x601491dace86294f9dfc3adcff3c739ae5aa4a1c" target="_blank" rel="noreferrer">Inspect verified source ↗</a></p></article>
+<article class="card"><h3>Recorded transaction exercise</h3><p>The repository documents a successful 0.001 ETH deposit followed by a successful 0.001 ETH withdrawal on Sepolia. This proves that the documented test wallet completed that test cycle at the time recorded; it does not imply active customer deposits or ongoing total value locked.</p><p><a href="https://sepolia.etherscan.io/tx/0x7ee2021f1679af80ff3b66ee4758e9b76bf9da6d201f78fc213b96297a9f0af8" target="_blank" rel="noreferrer">Deposit transaction ↗</a> · <a href="https://sepolia.etherscan.io/tx/0x8dc8f8a21688e198cf53c02757ded734ad908f52e7fb3082ac3836ddaf435b0e" target="_blank" rel="noreferrer">Withdrawal transaction ↗</a></p></article>
+</div>
+</section>
+<section><div class="kicker">06 · My contribution</div><h2>Product scope, contract rules and frontend-to-chain integration.</h2>
+<p>I defined the narrow vault workflow and worked across the Solidity contract and React/TypeScript client. The engineering focus was to make per-wallet accounting enforceable on-chain, connect browser interactions to Sepolia reads and writes, handle wallet/network changes, and ensure the interface reports success only after a successful transaction receipt.</p>
+<p>I also established the test and delivery path across Foundry, TypeScript/Vite build checks, GitHub Actions, Sepolia deployment and source-verification evidence.</p>
+</section>
+<section><div class="kicker">07 · Limitations and next gates</div><h2>An educational testnet dApp, not a real-money vault.</h2>
+<div class="limits">
+<div class="limit good"><strong>Implemented and evidenced</strong><p>Personal deposit and withdrawal accounting; wallet connection; Sepolia network checks; per-user balances; transaction receipt handling; Foundry tests; verified testnet source; one documented deposit/withdrawal exercise.</p></div>
+<div class="limit caution"><strong>Not established</strong><p>Independent security audit; mainnet readiness; real funds or customer use; lending, yield, liquidation, insurance or recovery features; formal verification; economic risk review.</p></div>
+</div>
+<p>Use Sepolia test ETH only. The project is educational, unaudited and not approved for production financial use. Testnet activity and passing tests do not establish the safety of depositing real assets.</p>
+</section>
+<section><div class="kicker">08 · Explore the implementation</div><h2>Source, demo and on-chain references.</h2>
+<div class="links">
+<a href="https://github.com/ReignnRule11/Mini-DeFi-Vault" target="_blank" rel="noreferrer">Source repository ↗</a>
+<a href="https://reignnrule11.github.io/Mini-DeFi-Vault/" target="_blank" rel="noreferrer">GitHub Pages demo ↗</a>
+<a href="https://sepolia.etherscan.io/address/0x601491dace86294f9dfc3adcff3c739ae5aa4a1c" target="_blank" rel="noreferrer">Sepolia contract ↗</a>
+<a href="https://eth-sepolia.blockscout.com/address/0x601491dace86294f9dfc3adcff3c739ae5aa4a1c" target="_blank" rel="noreferrer">Verified source ↗</a>
+<a href="https://github.com/ReignnRule11/Mini-DeFi-Vault/actions" target="_blank" rel="noreferrer">Build, test and deployment workflows ↗</a>
+</div>
+</section>
+</main>
+<footer><span>© 2026 Justus Okoro</span><span>Founder · Technology Product Leader · Systems Architect</span></footer>
+</div></body></html>
