@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A founder-led opportunity evaluation framework for comparing product opportunities, testing feasibility and allocating limited resources using evidence rather than invented scores.">
+  <title>Founder-led Opportunity Evaluation | Justus Okoro</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--text:#edf3fb;--muted:#a7b5c8;--line:#26364c;--accent:#69d6c4;--warn:#f4c27a;--max:980px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#1b3550 0,transparent 34%),var(--bg);color:var(--text);font:16px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 0;border-bottom:1px solid var(--line);font-weight:700}.topbar a:last-child{color:var(--accent)}
+    .hero{padding:72px 0 48px}.eyebrow,.kicker{color:var(--accent);font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.hero h1{font-size:clamp(2.5rem,7vw,4.8rem);line-height:1.05;letter-spacing:-.05em;margin:16px 0}.hero h1 span{color:var(--accent)}.lead{max-width:820px;color:var(--muted);font-size:clamp(1.05rem,2vw,1.24rem)}
+    .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}.fact,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px}.fact strong{display:block;color:var(--accent);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}.fact span{display:block;margin-top:5px}
+    section{padding:40px 0;border-top:1px solid var(--line)}h2{font-size:clamp(1.6rem,4vw,2.15rem);line-height:1.16;letter-spacing:-.03em;margin:8px 0 15px}h3{font-size:1.05rem;margin:0 0 8px}p{color:var(--muted);margin:0 0 13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card p:last-child{margin-bottom:0}
+    .steps{display:grid;gap:11px;counter-reset:step}.step{display:grid;grid-template-columns:42px 1fr;gap:13px;padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:11px}.step:before{counter-increment:step;content:counter(step,decimal-leading-zero);color:var(--accent);font-weight:850}
+    .callout{padding:15px 18px;background:var(--panel);border-left:3px solid var(--accent);border-radius:0 10px 10px 0}.callout p{margin:0}.caution{border-left-color:var(--warn)}
+    .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:680px;background:var(--panel)}th,td{text-align:left;vertical-align:top;padding:13px;border-bottom:1px solid var(--line)}th{color:var(--accent);font-size:.82rem}td{color:var(--muted)}tr:last-child td{border-bottom:0}
+    .links{display:flex;flex-wrap:wrap;gap:12px 20px}.links a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+    footer{padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:680px){.wrap{width:calc(100% - 30px)}.hero{padding:50px 0 38px}.facts,.grid{grid-template-columns:1fr}section{padding:32px 0}.topbar{align-items:flex-start;flex-direction:column}.step{grid-template-columns:30px 1fr}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body><div class="wrap">
+  <nav class="topbar" aria-label="Case study navigation"><a href="../index.html">← Justus Okoro · Portfolio</a><a href="./wayvoraa-product-strategy.html">Read product strategy case study ↗</a></nav>
+  <main>
+    <header class="hero">
+      <div class="eyebrow">Founder practice · Product strategy · Resource allocation</div>
+      <h1>Evaluate the opportunity. <span>Earn the right to expand.</span></h1>
+      <p class="lead">A practical framework for deciding which product problem deserves attention, what must be true for a solution to work and where scarce engineering time should go next. The examples are retrospective readings of documented product work—not a claim that a formal scoring exercise or quantified portfolio ranking was previously conducted.</p>
+      <div class="facts">
+        <div class="fact"><strong>My contribution</strong><span>Founder-led product direction · Prioritisation · Systems architecture · Delivery coordination</span></div>
+        <div class="fact"><strong>Decision lens</strong><span>User value · Feasibility · Risk · Evidence · Cost of delay</span></div>
+        <div class="fact"><strong>Evidence standard</strong><span>Repository artefacts and documented release gates; no invented traction or financial outcomes</span></div>
+      </div>
+    </header>
+
+    <section>
+      <div class="kicker">01 · The founder's constraint</div>
+      <h2>More ideas do not create more delivery capacity.</h2>
+      <p>Early-stage product work competes for the same limited attention, engineering effort, operating budget and access to domain expertise. Treating every promising idea as an immediate build creates context switching, unfinished workflows and hidden maintenance obligations.</p>
+      <p>The decision is not simply which idea sounds most exciting. It is which uncertainty is worth reducing next, what minimum evidence would change the decision and what work should deliberately wait.</p>
+    </section>
+
+    <section>
+      <div class="kicker">02 · Opportunity evaluation framework</div>
+      <h2>Evaluate the problem before committing to the solution.</h2>
+      <div class="steps">
+        <div class="step"><div><h3>Problem and user clarity</h3><p>Name the user, the recurring job, the current workaround and the consequence of leaving the problem unsolved. A broad market label is not a validated problem statement.</p></div></div>
+        <div class="step"><div><h3>Value and differentiation</h3><p>Identify the smallest outcome that would be meaningfully better than existing alternatives. Separate essential utility from optional convenience and avoid assuming that feature breadth creates willingness to pay.</p></div></div>
+        <div class="step"><div><h3>Feasibility and operating fit</h3><p>Map the required data, integrations, devices, connectivity, skills, support model, security boundaries and external approvals. Include ongoing operating cost—not just the first build.</p></div></div>
+        <div class="step"><div><h3>Risk and evidence burden</h3><p>Identify safety, privacy, regulatory, financial and trust consequences. Higher-consequence domains need stronger evidence, qualified partners and tighter release gates before broader use.</p></div></div>
+        <div class="step"><div><h3>Smallest decisive test</h3><p>Choose a test that can disprove the riskiest assumption cheaply: a workflow prototype, technical spike, controlled acceptance test, partner approval or structured user research. Define what result would stop, change or advance the work.</p></div></div>
+      </div>
+      <div class="callout" style="margin-top:14px"><p><strong>Decision rule:</strong> prioritise the next action that reduces the most consequential uncertainty per unit of scarce effort—not automatically the project with the most features or the most advanced code.</p></div>
+    </section>
+
+    <section>
+      <div class="kicker">03 · Applying the lens to documented work</div>
+      <h2>Different products require different proof before expansion.</h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Initiative</th><th>Value proposition under evaluation</th><th>Hardest constraint / uncertainty</th><th>Prudent next proof point</th></tr></thead>
+        <tbody>
+          <tr><td><strong>WAYVORAA</strong><br>Travel utility and preparation</td><td>Bring trip preparation, private travel information and useful tools into a connected workspace that remains useful under unreliable connectivity.</td><td>Reliable offline behaviour, third-party service dependencies, partner approvals and evidence that travellers value a differentiated workflow.</td><td>Validate repeated traveller workflows; test offline journeys on real devices; verify partner approval and attributable booking economics before billing or premium expansion.</td></tr>
+          <tr><td><strong>PulseGrid Health</strong><br>Aggregate health-data review</td><td>Turn authorised aggregate observations into traceable candidate signals and accountable human review.</td><td>Data quality, domain validity, privacy, tenant isolation and the risk of interpreting a statistical signal as a health conclusion.</td><td>Work with qualified domain partners on authorised data; validate method assumptions and complete security and hosted end-to-end acceptance gates.</td></tr>
+          <tr><td><strong>Student Attendance DApp</strong><br>Verifiable attendance workflow</td><td>Connect administrator, instructor and student journeys with wallet-based authorization and auditable attendance records.</td><td>Wallet onboarding, operational usability, QR misuse and whether deployed flows pass real multi-wallet acceptance—not just automated tests.</td><td>Complete the documented live two-wallet Sepolia acceptance, observe role-based journeys and test practical classroom limitations before making stronger integrity claims.</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:14px">This is a qualitative retrospective comparison based on the portfolio's documented scope and release gates. It is not a market study, customer-demand ranking, financial forecast or historical record of a formal scoring workshop.</p>
+    </section>
+
+    <section>
+      <div class="kicker">04 · Resource allocation</div>
+      <h2>Fund evidence and completion before adding breadth.</h2>
+      <div class="grid">
+        <article class="card"><h3>Protect the core workflow</h3><p>Prioritise the smallest end-to-end journey that delivers the product's central value. Avoid expanding adjacent features while the core workflow still has unresolved reliability or acceptance gaps.</p></article>
+        <article class="card"><h3>Pay down critical risk</h3><p>Reserve capacity for privacy, authorization, data quality, resilience and operational controls. These are product requirements where failure can invalidate the value proposition.</p></article>
+        <article class="card"><h3>Time-box uncertain work</h3><p>Use bounded technical spikes and validation experiments for integrations, advanced automation and commercial assumptions. Set an explicit decision at the end: proceed, revise or stop.</p></article>
+        <article class="card"><h3>Defer unsupported expansion</h3><p>Do not build paid tiers, complex partner operations, autonomous decisions or broad feature sets before the underlying user value, evidence and operating model justify them.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="kicker">05 · Decision governance</div>
+      <h2>Make the decision inspectable and reversible.</h2>
+      <div class="steps">
+        <div class="step"><div><h3>Record the decision</h3><p>Document the problem, intended user, options considered, chosen boundary, assumptions and reasons for deferring alternatives.</p></div></div>
+        <div class="step"><div><h3>Assign ownership and a milestone</h3><p>Translate the decision into a bounded deliverable, responsible contributor, review point and acceptance criteria. Delegation does not remove the need to review evidence.</p></div></div>
+        <div class="step"><div><h3>Separate evidence types</h3><p>Track implementation, automated tests, deployment, live acceptance, user validation and commercial outcomes as distinct signals. A successful build is not proof of customer value.</p></div></div>
+        <div class="step"><div><h3>Revisit when assumptions change</h3><p>Change priority when new evidence, dependencies, costs or risks alter the opportunity. Preserve the rationale so a pivot is a considered decision rather than unexplained scope drift.</p></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="kicker">06 · Leadership reflection</div>
+      <h2>Product leadership is disciplined allocation of attention.</h2>
+      <p>My founder-led work connects opportunity framing to product scope, architecture, contributor coordination and milestone review. The operating principle is to make trade-offs explicit: build what addresses the central user problem, validate what could make the solution fail and defer complexity that has not earned its cost.</p>
+      <p>The examples show how this lens can guide the next decision. They do not claim that every product has completed its validation gates, achieved market fit or generated commercial returns.</p>
+    </section>
+
+    <section>
+      <div class="kicker">07 · Inspect the evidence</div>
+      <h2>Related product and engineering records.</h2>
+      <div class="links">
+        <a href="./wayvoraa-product-strategy.html">WAYVORAA product strategy ↗</a>
+        <a href="./pulsegrid-product-decision.html">PulseGrid product decision ↗</a>
+        <a href="./pulsegrid-health.html">PulseGrid technical case study ↗</a>
+        <a href="./student-attendance.html">Student Attendance engineering case study ↗</a>
+        <a href="https://github.com/ReignnRule11/Portfolio" target="_blank" rel="noreferrer">Portfolio source repository ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer><span>© 2026 Justus Okoro</span><span>Founder · Technology Product Leader · Systems Architect</span></footer>
+</div></body></html>
