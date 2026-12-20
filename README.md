@@ -27,6 +27,23 @@ The portfolio links leadership responsibilities to concrete product and engineer
 
 These examples make the decision and delivery context inspectable. They are not claims of independently verified commercial outcomes or completed release gates.
 
+## Founder operating approach
+
+I approach founder-led product work as a sequence of explicit decisions and validation gates:
+
+1. **Frame the opportunity:** identify the user, problem, operating context and smallest useful workflow before broadening scope.
+2. **Prioritise against constraints:** weigh expected value against delivery effort, cost, connectivity, device capability, privacy, security and external dependencies.
+3. **Align people and architecture:** translate priorities into system boundaries and milestones; coordinate contributors, delegate responsibilities and review deliverables.
+4. **Validate before expanding:** distinguish implementation, automated tests, recorded testnet activity and live acceptance. Keep unresolved risks and release gates visible.
+
+### Examples in the portfolio
+
+- **WAYVORAA:** offline app-shell support and local travel data are distinguished from live services and road-routing capabilities that are not yet verified.
+- **PulseGrid Health:** organisation-scoped access and human review are part of the workflow; the demonstration MVP is not presented as clinically validated.
+- **Student Attendance DApp:** automated contract and web tests are documented separately from the outstanding live two-wallet Sepolia acceptance gate.
+
+This is a practical description of my approach across early-stage initiatives, not a claim that every project has completed every stage or achieved commercial validation.
+
 ## Target role alignment
 
 I am targeting roles where product direction and technical execution are closely connected:
