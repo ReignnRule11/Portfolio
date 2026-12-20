@@ -37,13 +37,13 @@
   <div class="wrap">
     <nav class="nav" aria-label="Main navigation">
       <a class="brand" href="#top">JUSTUS OKORO</a>
-      <div class="navlinks"><a href="#founder">Founder</a><a href="#leadership">Leadership</a><a href="#work">Selected work</a><a href="#active-development">Active development</a><a href="#about">About</a><a href="#capabilities">Capabilities</a><a href="#contact">Contact</a><button class="install-btn" id="install-app" type="button" hidden>Install app</button></div>
+      <div class="navlinks"><a href="#founder">Founder</a><a href="#leadership">Leadership</a><a href="#engineering">Engineering</a><a href="#work">Selected work</a><a href="#active-development">Active development</a><a href="#about">About</a><a href="#capabilities">Capabilities</a><a href="#contact">Contact</a><button class="install-btn" id="install-app" type="button" hidden>Install app</button></div>
     </nav>
     <main id="top">
       <header class="hero">
-        <div class="eyebrow">Founder-led product development · Systems architecture · AI · FinTech</div>
+        <div class="eyebrow">Full-stack engineering · Founder-led product development · Systems architecture</div>
         <h1>I build <span>technology products</span> from vision to working systems.</h1>
-        <p class="lead">I'm Justus Okoro, a founder, technology product leader and systems architect. I shape early-stage product direction and work across discovery, prioritisation, architecture and hands-on engineering to turn practical problems into digital products. I have coordinated multidisciplinary contributors, delegated work, reviewed deliverables, managed milestones and engaged stakeholders in product and technical decisions. My work spans AI-enabled products, FinTech, HealthTech, EdTech, SaaS, mobile platforms and Web3. I present each initiative according to its actual development, testing and deployment stage.</p>
+        <p class="lead">I'm Justus Okoro, a founder, technology product leader and systems architect. I shape early-stage product direction and work across discovery, prioritisation, architecture and hands-on engineering to turn practical problems into digital products. I have coordinated multidisciplinary contributors, delegated work, reviewed deliverables, managed milestones and engaged stakeholders in product and technical decisions. My work spans AI-enabled products, FinTech, HealthTech, EdTech, SaaS, mobile platforms and Web3. I build across frontend experiences, backend services, APIs, data layers and cloud deployment, with each capability demonstrated through the projects below. I present each initiative according to its actual development, testing and deployment stage.</p>
         <div class="actions">
           <a class="btn primary" href="#work">Explore selected work</a>
           <a class="btn" href="https://github.com/ReignnRule11" target="_blank" rel="noreferrer">GitHub profile ↗</a>
@@ -74,6 +74,50 @@
           <article class="card"><h3>Stakeholder engagement</h3><p>Present product strategies, progress updates and technical recommendations; participate in discussions about product direction, priorities and resource allocation.</p><div class="meta"><span class="tag">Communication</span><span class="tag">Decision support</span><span class="tag">Planning</span></div></article>
         </div>
         <p class="muted" style="color:var(--muted);font-size:.9rem;margin-top:16px">These capabilities reflect founder-led work on early-stage ventures. Commercial traction, team sizes and business outcomes are not claimed unless separately evidenced.</p>
+      </section>
+
+      <section id="engineering" aria-labelledby="engineering-title">
+        <div class="sectionhead">
+          <h2 id="engineering-title">Full-stack engineering</h2>
+          <p>End-to-end product engineering across user interfaces, backend services, APIs, data layers and deployment—with implementation status and technical boundaries made explicit.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="status">Demonstration MVP · engineering case study</div>
+            <h3>PulseGrid Health</h3>
+            <div class="meta"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">Role-based access</span></div>
+            <p>Connects a web workspace to backend ingestion, statistical screening and human-review workflows. The case study explains the frontend/backend boundary, organization-scoped access and data-handling safeguards. It is a demonstration MVP, not a clinically validated system.</p>
+            <div class="cardlinks"><a class="textlink" href="./case-studies/pulsegrid-health.html">Engineering case study ↗</a><a class="textlink" href="https://github.com/ReignnRule11/PulseGridHealth" target="_blank" rel="noreferrer">Source repository ↗</a><a class="textlink" href="https://pulsegridhealth.vercel.app/" target="_blank" rel="noreferrer">Hosted preview ↗</a></div>
+          </article>
+          <article class="card">
+            <div class="status">Deployed · Ethereum Sepolia testnet</div>
+            <h3>Student Attendance DApp</h3>
+            <div class="meta"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">REST APIs</span><span class="tag">Solidity</span><span class="tag">Foundry</span><span class="tag">wagmi / viem</span></div>
+            <p>A multi-role application joining a responsive web client, backend organization and session workflows, and smart-contract authorization. The case study separates local automated coverage from outstanding live two-wallet acceptance and documents the limits of QR-based attendance.</p>
+            <div class="cardlinks"><a class="textlink" href="./case-studies/student-attendance.html">Engineering case study ↗</a><a class="textlink" href="https://github.com/ReignnRule11/Student-Attendance-DApp" target="_blank" rel="noreferrer">Source repository ↗</a><a class="textlink" href="https://student-attendance-dapp-vert.vercel.app/" target="_blank" rel="noreferrer">Live testnet app ↗</a></div>
+          </article>
+          <article class="card">
+            <div class="status">PWA · deployed product</div>
+            <h3>WAYVORAA</h3>
+            <div class="meta"><span class="tag">Web application</span><span class="tag">PWA</span><span class="tag">Supabase</span><span class="tag">Authentication</span><span class="tag">Offline caching</span></div>
+            <p>A travel platform combining a browser-based product experience with account access, a private document vault and offline app-shell support. The case study distinguishes implemented offline support from live services and navigation capabilities that still require further validation.</p>
+            <div class="cardlinks"><a class="textlink" href="./case-studies/wayvoraa.html">Product case study ↗</a><a class="textlink" href="https://github.com/ReignnRule11/timezone-clock" target="_blank" rel="noreferrer">Source repository ↗</a><a class="textlink" href="https://wayvoraa.vercel.app/" target="_blank" rel="noreferrer">Live application ↗</a></div>
+          </article>
+          <article class="card">
+            <div class="status">Sepolia testnet · verified source</div>
+            <h3>Mini DeFi Vault</h3>
+            <div class="meta"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">viem</span><span class="tag">Solidity</span><span class="tag">Foundry</span></div>
+            <p>A full-stack dApp connecting a React/TypeScript interface to Ethereum smart-contract functionality, wallet connectivity and per-user on-chain accounting. A successful testnet deposit-and-withdrawal cycle is recorded; the software is educational, unaudited and not intended for real funds.</p>
+            <div class="cardlinks"><a class="textlink" href="https://github.com/ReignnRule11/Mini-DeFi-Vault" target="_blank" rel="noreferrer">Source repository ↗</a><a class="textlink" href="https://reignnrule11.github.io/Mini-DeFi-Vault/" target="_blank" rel="noreferrer">Demo ↗</a></div>
+          </article>
+        </div>
+        <div class="sectionhead" style="margin-top:30px">
+          <h2>Engineering toolkit</h2>
+          <p>Grouped around the work demonstrated in the selected projects—not a claim of equal depth in every framework or platform.</p>
+        </div>
+        <div class="stack" aria-label="Full-stack engineering technologies">
+          <span>React</span><span>Next.js</span><span>TypeScript</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>Python</span><span>FastAPI</span><span>Node.js</span><span>REST APIs</span><span>PostgreSQL</span><span>Supabase</span><span>Git</span><span>GitHub Actions</span><span>CI/CD</span><span>Vercel</span><span>Responsive web applications</span><span>Progressive Web Apps</span><span>Automated testing</span><span>Role-based access control</span>
+        </div>
       </section>
 
       <section id="work">
