@@ -58,6 +58,12 @@ A founder-led strategy record explains how WAYVORAA's travel-product opportunity
 - **[Read the WAYVORAA product strategy case study](https://reignnrule11.github.io/Portfolio/case-studies/wayvoraa-product-strategy.html)**
 - **[Read the WAYVORAA product case study](https://reignnrule11.github.io/Portfolio/case-studies/wayvoraa.html)**
 
+### Founder-led opportunity evaluation case study
+
+A retrospective decision framework explains how I compare early-stage product opportunities, assess feasibility and risk, identify the smallest decisive validation test and allocate limited delivery capacity. It applies the framework qualitatively to WAYVORAA, PulseGrid Health and Student Attendance DApp using documented product scope and release gates. It does not claim a historical scoring exercise, market study, customer-demand ranking or financial forecast.
+
+- **[Read the founder-led opportunity evaluation case study](https://reignnrule11.github.io/Portfolio/case-studies/founder-opportunity-evaluation.html)**
+
 ## Target role alignment
 
 I am targeting roles where product direction and technical execution are closely connected:
