@@ -46,24 +46,6 @@
       "language": "TypeScript",
       "pushed_at": "2026-12-01T21:56:17Z",
       "default_branch": "main"
-    },
-    {
-      "name": "MediFlow",
-      "full_name": "ReignnRule11/MediFlow",
-      "html_url": "https://github.com/ReignnRule11/MediFlow",
-      "description": "MediFlow: AI-Powered Healthcare Navigation Platform Healthcare's unified patient data + AI intelligence system. Drug conflicts detected. Doctors save 7.5 hours/day. Patients live longer.",
-      "language": "Python",
-      "pushed_at": "2026-11-21T18:28:37Z",
-      "default_branch": "main"
-    },
-    {
-      "name": "PulseGridHealth",
-      "full_name": "ReignnRule11/PulseGridHealth",
-      "html_url": "https://github.com/ReignnRule11/PulseGridHealth",
-      "description": "Population and Workforce Health Early-Warning Intelligence platform.",
-      "language": "Python",
-      "pushed_at": "2026-11-21T16:53:23Z",
-      "default_branch": "main"
     }
   ]
 }
