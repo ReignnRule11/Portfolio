@@ -124,8 +124,21 @@
         <div class="callout"><p><strong>Key architecture decision:</strong> dynamic API responses are not cached and replayed as if current. The offline experience prioritises the app shell and explicitly saved local information; live data remains clearly network-dependent.</p></div>
       </section>
 
+      <section aria-labelledby="engineering-decisions-title">
+        <div class="kicker">04 · Engineering decisions</div>
+        <h2 id="engineering-decisions-title">Design for continuity without overstating offline capability.</h2>
+        <p>Four decisions shape how WAYVORAA handles unreliable connectivity, personal data and safety-sensitive information.</p>
+        <div class="grid">
+          <article class="card"><h3>1. Cache the experience, not stale live data</h3><p><strong>Decision:</strong> precache the application shell and retain explicitly saved local information, while leaving dynamic provider responses network-dependent.</p><p><strong>Trade-off:</strong> the app can reopen and show saved trip context offline, but weather, rates, place search and cloud access cannot be presented as current without connectivity.</p></article>
+          <article class="card"><h3>2. Separate device-local work from account data</h3><p><strong>Decision:</strong> keep selected trip workspace data on the device, and protect private documents and account-backed records through Supabase Auth, private Storage and owner-scoped row-level security.</p><p><strong>Trade-off:</strong> local continuity does not equal cloud backup or cross-device synchronisation. Clearing browser data or losing the device can remove unsynced local changes.</p></article>
+          <article class="card"><h3>3. Bound offline maps before import</h3><p><strong>Decision:</strong> validate PMTiles archive structure and geographic bounds, then enforce per-file and aggregate storage limits in IndexedDB.</p><p><strong>Trade-off:</strong> bounded regional snapshots reduce uncontrolled storage use, but they are point-in-time map references—not route calculation, turn-by-turn navigation, live traffic or hazard feeds.</p></article>
+          <article class="card"><h3>4. Treat safety information as user-controlled and unverified</h3><p><strong>Decision:</strong> require user initiation for camera/microphone capture and explicit consent for private-cloud upload; visibly label community safety reports as unverified.</p><p><strong>Trade-off:</strong> consent and clear provenance improve user control, but do not authenticate evidence, verify community reports or provide emergency dispatch.</p></article>
+        </div>
+        <div class="callout"><p><strong>Architecture boundary:</strong> offline resilience is scoped to cached application resources and saved/imported data. It is not a promise of continuous connectivity, automatic synchronisation, navigation or emergency response.</p></div>
+      </section>
+
       <section>
-        <div class="kicker">04 · Offline engineering</div>
+        <div class="kicker">05 · Offline engineering</div>
         <h2>Useful offline support, with explicit boundaries.</h2>
         <div class="grid">
           <article class="card"><h3>Application shell</h3><p>The service worker precaches built JavaScript, CSS and referenced static assets. Navigation uses a time-bounded network-first strategy with a cached app-shell fallback.</p></article>
