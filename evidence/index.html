@@ -20,16 +20,18 @@ dl{margin:14px 0 0;display:grid;grid-template-columns:115px 1fr;gap:7px 12px;fon
 .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;font-size:.9rem}.note{margin-top:20px;color:var(--muted)}.note strong{color:var(--text)}
 footer{border-top:1px solid var(--line);padding:22px 0 38px;color:var(--muted);font-size:.9rem}
 @media(max-width:720px){.method{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
+ .skip-link{position:absolute;top:-60px;left:16px;z-index:100;padding:10px 14px;background:var(--accent);color:#07131c;border-radius:8px;font-weight:700}.skip-link:focus{top:12px}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header><div class="wrap">
 <div class="eyebrow">Portfolio evidence · Decision to delivery</div>
 <h1>Evidence to impact</h1>
 <p class="lead">A recruiter-facing view of how product decisions connect to my contribution, implementation evidence and the next validation gate. It separates what is built from what is live, tested, independently verified or still a hypothesis.</p>
 <div class="intro"><a href="../">Portfolio home</a><a href="../cv.html">Recruiter CV</a><a href="../case-studies/">Case study library</a></div>
 </div></header>
-<main class="wrap">
+<main class="wrap" id="main-content" tabindex="-1">
 <section aria-labelledby="method-title"><h2 id="method-title">How to read the evidence</h2>
 <div class="method">
 <div><strong>1. Decision</strong><span>The user or system problem and the product/architecture choice.</span></div>
