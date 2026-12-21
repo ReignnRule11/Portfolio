@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An AI product management playbook by Justus Okoro covering use-case selection, risk-tiered human oversight, metric design and evidence-based release gates.">
+<meta name="theme-color" content="#101827">
+<title>AI Product Management Playbook — Justus Okoro</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--text:#edf3fb;--muted:#a7b5c8;--line:#26364c;--accent:#69d6c4;--max:920px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}.top{padding:28px 0;border-bottom:1px solid var(--line)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.eyebrow{color:var(--accent);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.08;letter-spacing:-.045em;margin:12px 0}.lead{font-size:1.15rem;color:var(--muted);max-width:790px}.meta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.tag{border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:#c7d5e8;font-size:.8rem}.content{padding:28px 0 56px}.content section{padding:26px 0;border-bottom:1px solid var(--line)}h2{font-size:1.55rem;letter-spacing:-.025em;margin:0 0 12px}h3{font-size:1.08rem;margin:18px 0 8px}p,li{color:#d3deec}ul,ol{padding-left:22px}li{margin:7px 0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}.panel strong{color:var(--text)}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid article{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px}.grid h3{margin:0 0 6px}.grid p{margin:0;color:var(--muted);font-size:.94rem}.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:14px 0}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--line);color:#d3deec}th{color:var(--text);background:var(--panel)}.callout{border-left:3px solid var(--accent);padding:12px 16px;background:#102331;color:#d7e7e6}.links{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:20px}@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{width:calc(100% - 28px)}.content section{padding:22px 0}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<p><a href="../index.html">← Portfolio</a></p>
+<div class="eyebrow">AI product management · operating playbook</div>
+<h1>From AI opportunity to responsible product release</h1>
+<p class="lead">A practical method for deciding whether AI belongs in a workflow, defining the value it should create, governing its authority and measuring whether it is safe and useful enough to release.</p>
+<div class="meta"><span class="tag">AI product discovery</span><span class="tag">Use-case prioritisation</span><span class="tag">Human oversight</span><span class="tag">Product metrics</span><span class="tag">Release governance</span></div>
+<p class="muted">This is a proposed operating framework informed by documented product work. It is not a record of a completed customer pilot, measured AI performance or production AI deployment.</p>
+</header>
+<main class="content">
+<section>
+<h2>1. Start with a user problem, not a model</h2>
+<p>An AI feature should begin with a recurring user job, a costly decision bottleneck or an information task that is poorly served by the current workflow. “Use an LLM” is not a product requirement. The requirement should describe who needs to do what, in which context, and what better outcome would look like.</p>
+<div class="panel"><strong>Opportunity statement:</strong> For [specific user] who needs to [complete a job] under [operating constraints], improve [observable outcome] by addressing [current friction]. AI is one candidate solution, not the predetermined answer.</div>
+<ul>
+<li><strong>User and job:</strong> identify the primary user, task frequency, decision context and current workaround.</li>
+<li><strong>Friction:</strong> establish where time, errors, uncertainty, accessibility or coordination are being lost.</li>
+<li><strong>Consequence:</strong> identify what happens when the system is wrong, incomplete, delayed or unavailable.</li>
+<li><strong>Evidence:</strong> separate observed workflow evidence from assumptions that still need interviews, usability tests or operational data.</li>
+</ul>
+</section>
+<section>
+<h2>2. Qualify the use case before prioritising it</h2>
+<p>Compare AI with simpler alternatives. Deterministic rules, search, better information architecture, workflow automation or a clearer interface may solve the problem with lower cost and risk.</p>
+<div class="grid">
+<article><h3>Use AI when</h3><p>The task benefits from language understanding, synthesis or flexible interaction; the output can be checked; uncertainty can be communicated; and the expected user value justifies added cost and risk.</p></article>
+<article><h3>Do not use AI when</h3><p>A deterministic rule is sufficient, authoritative facts must be exact, there is no acceptable verification path, the data cannot lawfully or safely be used, or a wrong answer could cause harm that cannot be controlled.</p></article>
+</div>
+<h3>Opportunity review dimensions</h3>
+<ul>
+<li><strong>User value:</strong> severity and frequency of the problem; importance of the workflow.</li>
+<li><strong>Solution fit:</strong> whether AI has a defensible advantage over non-AI options.</li>
+<li><strong>Feasibility:</strong> data quality, integration complexity, latency, cost and device/connectivity constraints.</li>
+<li><strong>Risk and trust:</strong> privacy, security, bias, explainability, misuse and consequence of error.</li>
+<li><strong>Evidence burden:</strong> what must be proven before the feature can be exposed to users.</li>
+<li><strong>Smallest decisive test:</strong> the cheapest experiment that could disprove the riskiest assumption.</li>
+</ul>
+<p class="muted">These dimensions are a decision checklist, not a scored assessment of the user's existing products. No historical prioritisation scores or market research are implied.</p>
+</section>
+<section>
+<h2>3. Define the AI boundary and human authority</h2>
+<p>Write down what the model may do, what it must never do, what data it may see, and who owns the final decision. This should be reflected in product UX, API contracts, access control, logging and operational procedures—not left only in a prompt.</p>
+<div class="grid">
+<article><h3>Model responsibility</h3><p>Bound the model to a narrow task, an explicit input contract, an output schema and a defined abstention path.</p></article>
+<article><h3>System responsibility</h3><p>Keep identity, permissions, calculations, authoritative records and policy enforcement in deterministic application services.</p></article>
+<article><h3>Human responsibility</h3><p>Make the reviewer visible, give them source evidence and context, and preserve the ability to reject, correct or escalate an output.</p></article>
+<article><h3>Governance responsibility</h3><p>Record model and prompt versions, evidence references, decisions, exceptions and the route to disable or roll back the capability.</p></article>
+</div>
+<h3>Risk-tiered oversight</h3>
+<ul>
+<li><strong>Low consequence:</strong> drafting or formatting support may be reviewed by the user before use, with clear AI disclosure and easy correction.</li>
+<li><strong>Moderate consequence:</strong> summaries or recommendations should show sources, communicate uncertainty and require confirmation before external action.</li>
+<li><strong>High consequence:</strong> do not delegate consequential decisions to the model. Require qualified human authority, stronger evidence, restricted scope, independent validation and formal release approval. Some use cases should be rejected entirely.</li>
+</ul>
+<div class="callout">Human-in-the-loop is not a checkbox. The reviewer must have the competence, time, evidence and authority to disagree with the model.</div>
+</section>
+<section>
+<h2>4. Build a metric system before a launch claim</h2>
+<p>Measure the workflow outcome as well as model behaviour. A technically valid response is not automatically useful, safe or commercially valuable.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Metric layer</th><th>Example measure</th><th>Product question</th></tr></thead>
+<tbody>
+<tr><td><strong>User value</strong></td><td>Task completion rate; time from alert to documented review; reviewer usefulness rating; correction/rework rate.</td><td>Does the feature improve the user's actual job compared with the current workflow?</td></tr>
+<tr><td><strong>Output quality</strong></td><td>Evidence attribution precision; unsupported-claim rate; schema validity; abstention correctness; consistency with source records.</td><td>Can users trust the output to stay within the evidence and task boundary?</td></tr>
+<tr><td><strong>Safety and governance</strong></td><td>Disallowed-output rate; sensitive-data exposure; cross-tenant leakage; prompt-injection success; human override and escalation rates.</td><td>Does the feature respect permissions, policy and the intended authority model?</td></tr>
+<tr><td><strong>Operational health</strong></td><td>p50/p95 latency; failure and timeout rate; cost per successful task; rate-limit events; fallback success.</td><td>Can the feature operate within service, cost and reliability constraints?</td></tr>
+</tbody></table></div>
+<h3>Metric discipline</h3>
+<ul>
+<li>Define numerator, denominator, event source, segment and reporting window for each metric.</li>
+<li>Establish a baseline for the existing workflow before claiming improvement.</li>
+<li>Set thresholds with domain, security and operational owners before evaluation—not after seeing the results.</li>
+<li>Report sample size, exclusions, confidence and failure cases; do not hide poor performance inside an average.</li>
+<li>Track adoption and satisfaction alongside harm, rework and override signals. More usage is not always better.</li>
+</ul>
+<p class="muted">The metrics above are a proposed measurement plan. No reviewer time savings, model accuracy, customer adoption or cost improvements are claimed for PulseGrid or Atlas.</p>
+</section>
+<section>
+<h2>5. Establish release gates and rollback conditions</h2>
+<ol>
+<li><strong>Problem gate:</strong> confirm the target user, job, baseline and evidence that the problem is real.</li>
+<li><strong>Design gate:</strong> document the AI/non-AI choice, scope, prohibited uses, data flow, human authority and failure experience.</li>
+<li><strong>Offline evaluation gate:</strong> test representative and adversarial cases, unsupported claims, abstention, schema handling, privacy boundaries and subgroup behaviour.</li>
+<li><strong>Security and privacy gate:</strong> review authentication, authorization, tenant isolation, data minimisation, retention, provider terms and incident response.</li>
+<li><strong>Controlled pilot gate:</strong> use a limited, approved environment with trained reviewers, monitoring, support ownership and a comparison against baseline.</li>
+<li><strong>Release gate:</strong> require sign-off from product, engineering, security/privacy and relevant domain owners; publish limitations and support routes.</li>
+<li><strong>Post-release gate:</strong> monitor drift, incidents, quality, costs and user outcomes; retain a kill switch and a tested rollback path.</li>
+</ol>
+<div class="panel"><strong>Stop or roll back when:</strong> critical privacy or tenant-isolation controls fail; prohibited outputs appear; evidence grounding falls below an agreed threshold; human review is bypassed; operational cost or latency breaches approved limits; or the feature no longer improves the underlying workflow.</div>
+</section>
+<section>
+<h2>6. Applying the framework to documented product work</h2>
+<h3>PulseGrid Health — bounded alert interpretation</h3>
+<p>The documented product question is whether an LLM can help an authorised reviewer interpret an existing statistical candidate alert without becoming the detector or decision-maker. The selected boundary keeps median/MAD detection deterministic, limits the model to qualitative evidence-referenced explanation and requires human review. Repository code includes a server-side adapter, organisation-scoped retrieval, evidence-reference validation, numeric-claim rejection, cohort eligibility checks, audit events and a disabled-by-default feature flag.</p>
+<p>The next responsible product gates are live provider-path verification in a controlled environment, security/privacy review, representative and adversarial explanation evaluation, and qualified reviewer assessment. Those gates are not claimed as complete. The feature is not presented as a clinical tool or production AI service.</p>
+<h3>Atlas — evidence-first professional intelligence</h3>
+<p>Atlas's current foundation focuses on owner-scoped identity, claims, projects, evidence provenance and independent review. AI-generated professional assessments and matching remain planned, not implemented. Applying this framework means first validating the user problem, evidence quality, consent and appeal model, and the risks of opaque scoring before choosing whether AI belongs in any later workflow.</p>
+<div class="callout">The two examples demonstrate different maturity states: PulseGrid has a bounded AI explanation path in the repository, disabled by default; Atlas's AI assessments are a future product hypothesis. Neither is represented as a proven commercial AI product.</div>
+</section>
+<section>
+<h2>7. Product manager's decision record</h2>
+<p>For each AI opportunity, keep a short decision record that can be reviewed by product, engineering, security and domain stakeholders:</p>
+<ul>
+<li>Target user, job, current workflow and baseline evidence.</li>
+<li>Problem statement, expected outcome and non-AI alternatives considered.</li>
+<li>Chosen model responsibility, input/output contract and prohibited uses.</li>
+<li>Data sources, permission model, retention, provider dependencies and failure behaviour.</li>
+<li>Human reviewer, authority boundary, escalation route and user-facing disclosure.</li>
+<li>Quality, value, safety and operational metrics with owners and pre-agreed thresholds.</li>
+<li>Evaluation evidence, known limitations, release decision, rollback trigger and next review date.</li>
+</ul>
+<p>This creates a traceable link between product intent, system design, evidence and release accountability. It also makes it easier to stop or revise a feature when its assumptions fail.</p>
+</section>
+<section>
+<h2>8. What this demonstrates</h2>
+<ul>
+<li>Frame AI opportunities around user outcomes rather than novelty.</li>
+<li>Compare AI with simpler solutions and make an explicit build/no-build decision.</li>
+<li>Translate model limitations and risk into product requirements and system controls.</li>
+<li>Define a balanced metric tree and release gates before claiming success.</li>
+<li>Keep implementation, evaluation, deployment, user validation and commercial outcomes distinct.</li>
+</ul>
+<p>This playbook supports my target alignment with AI Product Manager and technology product leadership roles. It describes a practical framework informed by early-stage product work; it is not a claim of a formal AI product management job title or completed production rollout.</p>
+<div class="links">
+<a href="./ai-product-leadership.html">AI product leadership case study ↗</a>
+<a href="./founder-opportunity-evaluation.html">Founder opportunity evaluation ↗</a>
+<a href="https://github.com/ReignnRule11/PulseGridHealth">PulseGrid Health source ↗</a>
+<a href="https://github.com/ReignnRule11/Atlas">Atlas source ↗</a>
+<a href="../cv.html">Recruiter CV ↗</a>
+</div>
+</section>
+</main>
+</div>
+</body>
+</html>
