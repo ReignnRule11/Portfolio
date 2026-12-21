@@ -72,6 +72,12 @@ A founder-led strategy record explains how WAYVORAA's travel-product opportunity
 - **[Read the WAYVORAA product strategy case study](https://reignnrule11.github.io/Portfolio/case-studies/wayvoraa-product-strategy.html)**
 - **[Read the WAYVORAA product case study](https://reignnrule11.github.io/Portfolio/case-studies/wayvoraa.html)**
 
+### EdTech product leadership & learning systems
+
+This case study connects learner, educator and institutional needs to product architecture and validation across four separate initiatives: EduOS (school operations and multi-tenancy), NeuroLearn (mobile/offline learning workflows and deterministic recommendations), Sophis Central (academic resources and research workflows), and Student Attendance DApp (role-based attendance and smart-contract authorisation). It covers learner segmentation, learning journeys, accessibility, low-connectivity constraints, responsible AI, institutional adoption and learning-effectiveness measurement. It does not claim measured learning gains, retention uplift, school adoption, paid contracts or validated AI tutoring outcomes.
+
+- **[Read the EdTech product leadership case study](https://reignnrule11.github.io/Portfolio/case-studies/edtech-product-leadership.html)**
+
 ### SaaS product strategy & commercialisation
 
 A commercialisation playbook connects customer value to business-model choice, buyer/user definition, packaging, pricing research, go-to-market sequencing, funnel measurement, unit economics and operational readiness. It applies the framework to WAYVORAA's free-core/referral/premium hypotheses, PulseGrid Health's organisation-led SaaS hypothesis and BankReady's potential partner-assisted SME distribution. It distinguishes a commercial strategy from validated demand: no customer interviews, paid pilots, approved partner conversions, pricing validation, revenue, CAC/LTV or product-market fit are claimed.
