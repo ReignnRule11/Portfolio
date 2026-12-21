@@ -149,8 +149,21 @@
         <div class="callout"><p><strong>Runtime trust boundary:</strong> the production design requires a restricted PostgreSQL runtime role without superuser or BYPASSRLS privileges. A database owner or superuser can bypass row-level security; correct role provisioning is essential.</p></div>
       </section>
 
+      <section aria-labelledby="engineering-decisions-title">
+        <div class="kicker">06 · Engineering decisions</div>
+        <h2 id="engineering-decisions-title">Make screening explainable, access bounded and review accountable.</h2>
+        <p>Four architectural decisions define PulseGrid's trust model. They describe the current implementation and its constraints—not clinical validation or production certification.</p>
+        <div class="grid">
+          <article class="card"><h3>1. Deterministic screening before optional AI</h3><p><strong>Decision:</strong> use chronological, group-and-indicator median/MAD screening as the authoritative candidate-signal mechanism; keep any LLM explanation adapter optional and feature-flagged.</p><p><strong>Trade-off:</strong> deterministic rules are inspectable and reproducible, but synthetic evaluation does not establish clinical sensitivity, specificity or field usefulness. AI remains disabled by default and live provider inference is unverified.</p></article>
+          <article class="card"><h3>2. Candidate alerts require human disposition</h3><p><strong>Decision:</strong> represent statistical outputs as candidate alerts with evidence, then route acknowledgement, investigation, findings, response actions and resolution through explicit reviewer workflows.</p><p><strong>Trade-off:</strong> accountable review avoids presenting an algorithmic signal as a diagnosis or outbreak declaration, but depends on trained reviewers, operating procedures and domain oversight.</p></article>
+          <article class="card"><h3>3. Enforce tenant boundaries at the data layer</h3><p><strong>Decision:</strong> combine organisation membership and role checks in the API with PostgreSQL row-level security, using a restricted runtime database role.</p><p><strong>Trade-off:</strong> layered controls reduce cross-tenant exposure risk, but RLS is not a substitute for correct role provisioning, security testing or protection against privileged database owners and superusers.</p></article>
+          <article class="card"><h3>4. Suppress small or unknown cohorts</h3><p><strong>Decision:</strong> suppress workforce observations when group size is unknown or below the configurable minimum; the documented default is 20.</p><p><strong>Trade-off:</strong> this reduces exposure from small cohorts, but a threshold alone cannot guarantee anonymity. Suitability requires context-specific privacy, legal and domain review.</p></article>
+        </div>
+        <div class="callout"><p><strong>Validation boundary:</strong> passing automated tests and synthetic evaluation does not establish clinical validity, privacy compliance, production readiness or fitness for decisions about individuals. Use synthetic or explicitly authorised aggregate data only.</p></div>
+      </section>
+
       <section>
-        <div class="kicker">06 · Roles & data responsibility</div>
+        <div class="kicker">07 · Roles & data responsibility</div>
         <h2>Separate data operations from review authority.</h2>
         <div class="grid">
           <article class="card"><h3>Organisation administrator</h3><p>Views the workspace, imports observations, runs screening, reviews alerts and manages organisation invitations and access.</p></article>
@@ -162,14 +175,14 @@
       </section>
 
       <section>
-        <div class="kicker">07 · AI boundary</div>
+        <div class="kicker">08 · AI boundary</div>
         <h2>AI is an optional explanation layer—not the detector.</h2>
         <p>The repository includes a server-side OpenAI-compatible adapter intended to produce qualitative explanations of existing candidate alerts using supplied aggregate evidence. It has a feature flag, bounded request/response handling, schema validation and evidence-reference checks.</p>
         <div class="callout"><p><strong>Current operational status:</strong> AI is disabled by default. A successful live provider request has not been verified because the documented provider smoke test encountered an insufficient-quota / exhausted-credit response. No AI-powered detection or live AI capability is claimed.</p></div>
       </section>
 
       <section>
-        <div class="kicker">08 · Current status & release gates</div>
+        <div class="kicker">09 · Current status & release gates</div>
         <h2>A working codebase, not a certified health system.</h2>
         <div class="limits">
           <div class="limit good"><strong>Implemented in the repository</strong><p>Aggregate CSV/XLS/XLSX ingestion; typed validation and duplicate handling; deterministic median/MAD screening; candidate alerts with evidence; organisation workspaces and four roles; tenant-scoped PostgreSQL RLS; acknowledgement, investigation, findings, response actions, resolution and audit history; synthetic evaluation tooling.</p></div>
@@ -181,14 +194,14 @@
       </section>
 
       <section>
-        <div class="kicker">09 · My contribution</div>
+        <div class="kicker">10 · My contribution</div>
         <h2>Product framing, system boundaries and delivery coordination.</h2>
         <p>I helped shape the product thesis and requirements around the operational gap between aggregate observations and accountable review. My engineering contribution spans the Next.js workspace, FastAPI service boundaries, aggregate ingestion and validation flow, median/MAD screening workflow, PostgreSQL data model and migration strategy, and organisation-scoped identity and review controls.</p>
         <p>I also coordinated contributors, delegated responsibilities, reviewed deliverables and managed milestones. The implementation is structured as a modular monolith rather than a distributed microservices system; the design emphasises evidence provenance, tenant isolation, explicit human responsibility and careful separation between implemented code, proposed roadmap and claims that require field validation.</p>
       </section>
 
       <section>
-        <div class="kicker">10 · Explore the work</div>
+        <div class="kicker">11 · Explore the work</div>
         <h2>Product, source and engineering evidence.</h2>
         <div class="links">
           <a href="https://pulsegridhealth.vercel.app/" target="_blank" rel="noreferrer">Hosted preview ↗</a>
