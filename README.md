@@ -72,6 +72,12 @@ A founder-led strategy record explains how WAYVORAA's travel-product opportunity
 - **[Read the WAYVORAA product strategy case study](https://reignnrule11.github.io/Portfolio/case-studies/wayvoraa-product-strategy.html)**
 - **[Read the WAYVORAA product case study](https://reignnrule11.github.io/Portfolio/case-studies/wayvoraa.html)**
 
+### SaaS product strategy & commercialisation
+
+A commercialisation playbook connects customer value to business-model choice, buyer/user definition, packaging, pricing research, go-to-market sequencing, funnel measurement, unit economics and operational readiness. It applies the framework to WAYVORAA's free-core/referral/premium hypotheses, PulseGrid Health's organisation-led SaaS hypothesis and BankReady's potential partner-assisted SME distribution. It distinguishes a commercial strategy from validated demand: no customer interviews, paid pilots, approved partner conversions, pricing validation, revenue, CAC/LTV or product-market fit are claimed.
+
+- **[Read the SaaS product strategy & commercialisation case study](https://reignnrule11.github.io/Portfolio/case-studies/saas-commercialisation-strategy.html)**
+
 ### Founder & technology leadership case study
 
 A practical account of founder-led delivery leadership: framing outcomes, translating priorities into bounded responsibilities, coordinating contributors, managing milestones, reviewing deliverables and communicating status through evidence. It distinguishes implementation, automated testing, deployment, live acceptance and commercial validation. The case study does not claim a formal people-management title, a specific team size, quantified delivery improvements or unverified business outcomes.
