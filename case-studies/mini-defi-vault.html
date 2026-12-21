@@ -50,6 +50,15 @@
     .evidence-card code{overflow-wrap:anywhere}
     .evidence-boundary{margin:14px 0 0!important;padding:12px 14px;border-left:3px solid var(--accent);background:var(--bg);font-size:.86rem;color:var(--muted)}
     @media(max-width:620px){.implementation-evidence{padding:17px}.evidence-grid{grid-template-columns:1fr}}
+    .decision-record{margin:0 0 8px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+    .decision-record>p{margin:0 0 18px;color:var(--muted)}
+    .decision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .decision-card{min-width:0;padding:16px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+    .decision-card h3{margin:0 0 8px;font-size:1rem}
+    .decision-card p{margin:0 0 9px;font-size:.88rem;line-height:1.55}
+    .decision-card p:last-child{margin:0}
+    .decision-card strong{color:var(--text)}
+    @media(max-width:620px){.decision-record{padding:17px}.decision-grid{grid-template-columns:1fr}}
 
   </style>
 </head>
@@ -90,6 +99,17 @@
         </div>
         <p class="evidence-boundary">Evidence boundary: this is an educational Sepolia testnet vault. Passing tests, explorer source verification and a test deposit/withdrawal do not constitute an independent security audit or approval for real funds.</p>
       </section>
+
+<section class="decision-record" aria-labelledby="decision-record-title">
+<h2 id="decision-record-title">Engineering decisions & trade-offs</h2>
+<p>The vault's core engineering challenge is preserving an auditable relationship between wallet-level claims and contract-held ETH while keeping transaction status truthful in the client.</p>
+<div class="decision-grid">
+<article class="decision-card"><h3>1. Track liabilities per wallet</h3><p><strong>Decision:</strong> Maintain <code>balances[msg.sender]</code> alongside aggregate <code>totalDeposits</code>, with tests checking that recorded deposits reconcile to the contract's ETH balance in normal flows.</p><p><strong>Trade-off:</strong> Simple, inspectable accounting narrows the product to a personal native-ETH vault; it does not provide pooled strategies, yield or token support.</p></article>
+<article class="decision-card"><h3>2. Enforce withdrawal safety at the contract boundary</h3><p><strong>Decision:</strong> Validate positive amounts and caller-owned balance, update accounting before the external transfer, and protect withdrawal with OpenZeppelin ReentrancyGuard.</p><p><strong>Trade-off:</strong> CEI and a re-entrancy guard reduce specific attack surfaces, but do not replace independent review or eliminate all smart-contract risk.</p></article>
+<article class="decision-card"><h3>3. Treat wallet, RPC and contract as separate trust boundaries</h3><p><strong>Decision:</strong> Use viem public clients for reads and receipt waits, and the injected wallet provider for account access and transaction signing. The client checks chain, account and contract bytecode before submission.</p><p><strong>Trade-off:</strong> Users retain key custody, while wallet availability, RPC reliability and Sepolia access remain external dependencies.</p></article>
+<article class="decision-card"><h3>4. Refresh state only after transaction confirmation</h3><p><strong>Decision:</strong> Wait for a successful receipt before refreshing displayed balances and aggregate deposits; surface reverts and failed requests as errors.</p><p><strong>Trade-off:</strong> Confirmation-aware UI avoids optimistic success claims, but receipt confirmation is not a security audit or a guarantee of uninterrupted network availability.</p></article>
+</div>
+</section>
 
 <section><div class="kicker">01 · Engineering problem</div><h2>A vault needs consistent accounting, not just two buttons.</h2>
 <p>A deposit-and-withdraw interface is only trustworthy when the contract maintains a clear relationship between each user's recorded balance and the ETH held by the contract. The browser must also distinguish a wallet connection from a confirmed transaction, detect network or account changes, and avoid presenting stale balances as current.</p>
