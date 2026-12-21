@@ -124,6 +124,8 @@ These are target contribution areas, not claims of previous employment under eac
 
 The portfolio website is the concise, visual overview. This README provides a longer-form profile and project index.
 
+**Case study library:** https://reignnrule11.github.io/Portfolio/case-studies/ — a categorised index of the portfolio’s product strategy, leadership, AI/EdTech and engineering case studies.
+
 ## Recruiter CV
 
 A print-ready CV is available at [cv.html](https://reignnrule11.github.io/Portfolio/cv.html). Open it in a browser and use **Print / Save as PDF** to create a PDF copy. The page is static HTML and does not require a third-party document service.
