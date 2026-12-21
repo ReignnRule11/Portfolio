@@ -17,6 +17,20 @@ My product leadership experience has primarily come through founding and develop
 
 These ventures are at different stages of development, testing, deployment and early commercialisation. I do not claim unverified revenue, customer traction, enterprise adoption or production readiness. Project status below should be read alongside each repository's implementation and test evidence.
 
+## AI engineering foundations and structured learning
+
+### FlyRank AI — Back-End AI Engineering Internship
+
+Completed the FlyRank AI Internship Program from **1 July to 24 September 2026**. The programme record includes **10 documented assignments**, **46+ documented hours**, and the capstone **“Send the Link: Launch, Demo & Story.”** This is evidence of structured internship participation and completed programme work; it is not presented as a commercial deployment or as the source of implementation in any separate product repository.
+
+### Anthropic Academy
+
+Completed learning in **AI Fluency** and **Backend AI Engineering**. These learning experiences strengthen my understanding of practical AI use and backend engineering considerations for AI-enabled applications.
+
+### How this relates to product work
+
+I keep learning evidence separate from shipped or tested product capabilities. The implementation and architecture of AI-related product work—such as PulseGrid Health's bounded, evidence-referenced AI explanation path—are documented independently in the [AI product leadership case study](https://reignnrule11.github.io/Portfolio/case-studies/ai-product-leadership.html) and the [PulseGrid Health repository](https://github.com/ReignnRule11/PulseGridHealth). The internship and academy learning are not claimed as proof of production deployment, model performance, customer adoption or commercial outcomes.
+
 ## Leadership applied to product decisions
 
 The portfolio links leadership responsibilities to concrete product and engineering decisions:
