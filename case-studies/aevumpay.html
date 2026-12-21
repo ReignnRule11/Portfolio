@@ -138,8 +138,21 @@
         <p>These controls are design and implementation measures, not an independent security assessment. The contract has not been audited and is not suitable for real funds.</p>
       </section>
 
+      <section aria-labelledby="engineering-decisions-title">
+        <div class="kicker">05 · Engineering decisions</div>
+        <h2 id="engineering-decisions-title">Keep settlement rules, attestations and market context in separate trust domains.</h2>
+        <p>These decisions make explicit which component can enforce a payment, which can only record a claim, and which provides informational data.</p>
+        <div class="grid">
+          <article class="card"><h3>1. Enforce invoice invariants on the EVM contract</h3><p><strong>Decision:</strong> keep invoice status, payer restrictions, expiry, exact amount and merchant cancellation checks in the Solidity contract rather than relying on frontend validation.</p><p><strong>Trade-off:</strong> contract enforcement protects the payment path from a modified client, but the contract is unaudited and local mock-token tests do not establish safety against the deployed token or production conditions.</p></article>
+          <article class="card"><h3>2. Limit token approvals and verify receipt</h3><p><strong>Decision:</strong> request an allowance for the invoice amount, transfer directly to the merchant with SafeERC20, and compare the merchant's token balance delta to the requested amount.</p><p><strong>Trade-off:</strong> exact approvals reduce unnecessary allowance exposure and the balance-delta check rejects fee-on-transfer underpayment, but neither control proves the configured token is trustworthy or removes smart-contract risk.</p></article>
+          <article class="card"><h3>3. Treat Gno settlement references as attestations</h3><p><strong>Decision:</strong> keep the Onyx Gno invoice registry independent from the QDay EVM contract; a merchant-submitted settlement reference is stored as a record, not treated as verified cross-chain proof.</p><p><strong>Trade-off:</strong> this preserves useful invoice history without implying a bridge or cross-chain verifier. Reconciliation between networks remains a separate, unimplemented trust and verification problem.</p></article>
+          <article class="card"><h3>4. Isolate market quotes from payment execution</h3><p><strong>Decision:</strong> serve CoinMarketCap quotes through a server-side read-only integration and keep them outside contract state, payment authorization and settlement calculations.</p><p><strong>Trade-off:</strong> market context can inform a user's view, but provider quotes are snapshots and cannot guarantee an execution price, convert funds or trigger a payment.</p></article>
+        </div>
+        <div class="callout"><p><strong>Verification boundary:</strong> testnet deployment records, local mock-token tests, Gno invoice attestations and market API responses prove different things. None alone proves a live tUSD8 invoice payment, cross-chain settlement, production readiness or independent security assurance.</p></div>
+      </section>
+
       <section>
-        <div class="kicker">05 · Separate Gno invoice registry</div>
+        <div class="kicker">06 · Separate Gno invoice registry</div>
         <h2>A second deployment explores persistent invoice records—not cross-chain settlement.</h2>
         <p>AevumPay also contains a standalone Gno.land realm deployed to the Onyx testnet. It stores merchant-owned invoice records, integer micro-USD amounts, memo, status and a settlement reference. The repository documents a live deployment and a test invoice whose create and settle state transitions were queried on-chain.</p>
         <div class="grid">
@@ -150,14 +163,14 @@
       </section>
 
       <section>
-        <div class="kicker">06 · Market intelligence integration</div>
+        <div class="kicker">07 · Market intelligence integration</div>
         <h2>Useful context without changing the payment contract.</h2>
         <p>A separate <code>/markets</code> experience retrieves BTC, ETH and SOL USD quotes through a server-side CoinMarketCap integration. It displays market movement, market capitalisation, volume and indicative crypto equivalents for a user-entered USD reference amount.</p>
         <p>The integration is read-only: it does not convert funds, trade, custody assets or modify an on-chain invoice. A redacted response captured from the hosted API on 7 December 2026 records HTTP 200 and authenticated API-key mode. Provider quotes are snapshots, not a guaranteed execution price.</p>
       </section>
 
       <section>
-        <div class="kicker">07 · Engineering & evidence</div>
+        <div class="kicker">08 · Engineering & evidence</div>
         <h2>Separate local test coverage, CI evidence and live-network proof.</h2>
         <div class="grid">
           <article class="card"><h3>Foundry contract suite</h3><p>The repository contains 14 tests using a local mock tUSD8 token. Coverage includes successful create/pay, designated-payer enforcement, duplicate payment, expiry boundaries, merchant-only cancellation, zero amount, invalid expiry, oversized amount, unknown invoice, allowance failure and zero-token constructor rejection.</p></article>
@@ -168,14 +181,14 @@
       </section>
 
       <section>
-        <div class="kicker">08 · My contribution</div>
+        <div class="kicker">09 · My contribution</div>
         <h2>Founder-led product design through implementation and evidence.</h2>
         <p>I shaped the invoice-first product scope, constrained the first payment model, defined the separation between wallet, contract and market-data responsibilities, and built the EVM contract and wallet-connected interface. I also developed the Gno invoice-registry component, its tests and deployment evidence, and the separate CoinMarketCap market-data integration.</p>
         <p>The work required decisions about payment invariants, token handling, wallet permissions, testnet deployment, API-key isolation, CI and the claims that can responsibly be made from each form of evidence.</p>
       </section>
 
       <section>
-        <div class="kicker">09 · Current limitations & next gates</div>
+        <div class="kicker">10 · Current limitations & next gates</div>
         <h2>A testnet prototype, not a production payment service.</h2>
         <div class="limits">
           <div class="limit good"><strong>Implemented and documented</strong><p>Invoice creation and state transitions; configured-token payment logic; optional payer and expiry controls; direct transfer; mock-token Foundry tests; wallet-connected frontend; separate Gno registry; read-only market quotes.</p></div>
@@ -185,7 +198,7 @@
       </section>
 
       <section>
-        <div class="kicker">10 · Explore the work</div>
+        <div class="kicker">11 · Explore the work</div>
         <h2>Source, deployment references and evidence.</h2>
         <div class="links">
           <a href="https://github.com/ReignnRule11/AevumPay" target="_blank" rel="noreferrer">AevumPay source repository ↗</a>
