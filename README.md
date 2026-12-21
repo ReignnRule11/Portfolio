@@ -110,13 +110,21 @@ A retrospective decision framework explains how I compare early-stage product op
 
 ## Target role alignment
 
-I am targeting roles where product direction and technical execution are closely connected:
+I am targeting roles where product direction, systems thinking and hands-on technical execution are closely connected. The pathways below map target contributions to evidence in this portfolio; they are not claims of prior employment under these titles.
 
-- **AI Product Manager:** AI product discovery, problem framing, prioritisation, human-centred workflows and coordinated engineering delivery.
-- **Technology Product Lead:** product strategy, milestone management, cross-functional coordination, deliverable review and stakeholder communication.
-- **Systems Architect:** system boundaries, API and data flows, integration choices, security-conscious design and resilience under operating constraints.
+### Product and technology leadership
 
-These are target contribution areas, not claims of previous employment under each title. My documented experience is presented through founder-led product initiatives, employment and the linked project evidence.
+- **AI Product Manager:** AI opportunity framing, use-case qualification, prioritisation, human oversight, evaluation criteria and responsible release gates. Evidence: [AI product leadership](https://reignnrule11.github.io/Portfolio/case-studies/ai-product-leadership.html) and [AI product management playbook](https://reignnrule11.github.io/Portfolio/case-studies/ai-product-management-playbook.html).
+- **Technology Product Lead:** product strategy, milestone coordination, deliverable review, stakeholder communication and evidence-based release decisions. Evidence: [Founder & technology leadership](https://reignnrule11.github.io/Portfolio/case-studies/founder-technology-leadership.html) and [SaaS commercialisation strategy](https://reignnrule11.github.io/Portfolio/case-studies/saas-commercialisation-strategy.html).
+- **Systems Architect:** system boundaries, API and data flows, integration choices, tenant isolation, security-conscious design and resilience under operating constraints. Evidence: [engineering architecture maps](https://reignnrule11.github.io/Portfolio/evidence/).
+
+### Software engineering pathways
+
+- **Full-Stack Engineer:** connected frontend, backend, data and integration work across React/Next.js, TypeScript, Python/FastAPI, PostgreSQL and API-driven applications. Evidence: [PulseGrid Health](https://github.com/ReignnRule11/PulseGridHealth), [Student Attendance DApp](https://github.com/ReignnRule11/Student-Attendance-DApp) and [WAYVORAA](https://github.com/ReignnRule11/timezone-clock). The linked repositories and case studies define the implemented scope and outstanding validation gates.
+- **Mobile & PWA Developer:** mobile-first interfaces, responsive web applications, progressive web app foundations, local persistence and offline-aware workflows. Evidence: [WAYVORAA](https://wayvoraa.vercel.app/), [NeuroLearn](https://neurolearntechnologies.lovable.app/) and [Sophis Central](https://sophiscentral.vercel.app/). Native iOS/Android store releases are not claimed by these examples.
+- **Web3 / Blockchain Engineer:** Solidity, Foundry, EVM wallet integration, role-based contract workflows, EIP-712 authorisation and testnet deployment evidence. Evidence: [Student Attendance DApp](https://github.com/ReignnRule11/Student-Attendance-DApp), [Mini DeFi Vault](https://github.com/ReignnRule11/Mini-DeFi-Vault) and [AevumPay](https://github.com/ReignnRule11/AevumPay). These are testnet and prototype projects, not audited production financial systems.
+
+The pathways describe target contribution areas supported by founder-led product initiatives, employment, structured learning and linked implementation evidence. They do not imply prior employment under each target title, native app-store releases, independent security audits, production blockchain readiness or unverified commercial outcomes.
 
 ## Portfolio
 
