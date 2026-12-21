@@ -84,6 +84,12 @@ An evidence-led account of how PulseGrid Health bounds an LLM capability to qual
 
 - **[Read the AI product leadership case study](https://reignnrule11.github.io/Portfolio/case-studies/ai-product-leadership.html)**
 
+### AI product management playbook
+
+A practical operating framework for moving an AI opportunity from problem framing to a responsible release decision. It covers use-case qualification, when not to use AI, risk-tiered human oversight, metric design across product value, output quality, safety and operations, and release gates with accountable owners. It applies the framework to PulseGrid Health's bounded alert-explanation capability and keeps Atlas's planned AI assessments clearly labelled as planned. The playbook distinguishes existing repository implementation from proposed evaluation methods and does not claim measured model quality, customer impact or production AI deployment.
+
+- **[Read the AI product management playbook](https://reignnrule11.github.io/Portfolio/case-studies/ai-product-management-playbook.html)**
+
 ### Founder-led opportunity evaluation case study
 
 A retrospective decision framework explains how I compare early-stage product opportunities, assess feasibility and risk, identify the smallest decisive validation test and allocate limited delivery capacity. It applies the framework qualitatively to WAYVORAA, PulseGrid Health and Student Attendance DApp using documented product scope and release gates. It does not claim a historical scoring exercise, market study, customer-demand ranking or financial forecast.
