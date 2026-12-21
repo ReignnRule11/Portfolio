@@ -64,6 +64,12 @@ A practical account of founder-led delivery leadership: framing outcomes, transl
 
 - **[Read the founder & technology leadership case study](https://reignnrule11.github.io/Portfolio/case-studies/founder-technology-leadership.html)**
 
+### AI product leadership case study
+
+An evidence-led account of how PulseGrid Health bounds an LLM capability to qualitative interpretation of existing statistical candidate alerts while retaining deterministic detection and qualified human authority. The case study traces implemented controls for evidence references, numeric-claim rejection, tenant and cohort boundaries, audit events and a disabled-by-default provider feature. It explicitly states that a successful live provider request is unverified and that Atlas AI assessments remain planned rather than implemented. Evaluation criteria are proposed release gates, not reported model-quality or clinical results.
+
+- **[Read the AI product leadership case study](https://reignnrule11.github.io/Portfolio/case-studies/ai-product-leadership.html)**
+
 ### Founder-led opportunity evaluation case study
 
 A retrospective decision framework explains how I compare early-stage product opportunities, assess feasibility and risk, identify the smallest decisive validation test and allocate limited delivery capacity. It applies the framework qualitatively to WAYVORAA, PulseGrid Health and Student Attendance DApp using documented product scope and release gates. It does not claim a historical scoring exercise, market study, customer-demand ranking or financial forecast.

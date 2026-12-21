@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An evidence-led AI product decision case study covering human oversight, model boundaries, evidence grounding and release gates in PulseGrid Health and Atlas.">
+<meta name="theme-color" content="#101827">
+<title>AI Product Leadership — Justus Okoro</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--text:#edf3fb;--muted:#a7b5c8;--line:#26364c;--accent:#69d6c4;--max:900px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}.top{padding:28px 0;border-bottom:1px solid var(--line)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.eyebrow{color:var(--accent);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.08;letter-spacing:-.045em;margin:12px 0}.lead{font-size:1.15rem;color:var(--muted);max-width:780px}.meta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.tag{border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:#c7d5e8;font-size:.8rem}.content{padding:28px 0 56px}.content section{padding:26px 0;border-bottom:1px solid var(--line)}h2{font-size:1.55rem;letter-spacing:-.025em;margin:0 0 12px}h3{font-size:1.08rem;margin:20px 0 8px}p,li{color:#d3deec}ul,ol{padding-left:22px}li{margin:7px 0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}.panel strong{color:var(--text)}.muted{color:var(--muted)}.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.flow article{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px}.flow h3{margin:0 0 6px}.flow p{margin:0;color:var(--muted);font-size:.94rem}.links{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:20px}.boundary{border-left:3px solid var(--accent);padding:12px 16px;background:#102331;color:#d7e7e6}@media(max-width:620px){.flow{grid-template-columns:1fr}.wrap{width:calc(100% - 28px)}.content section{padding:22px 0}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<p><a href="../index.html">← Portfolio</a></p>
+<div class="eyebrow">Product decision case study · AI product leadership</div>
+<h1>Putting AI in the right place: evidence-backed interpretation with human authority</h1>
+<p class="lead">How I approached AI as a bounded product capability in PulseGrid Health—preserving deterministic detection, grounding model output in existing evidence and keeping consequential decisions with qualified people.</p>
+<div class="meta"><span class="tag">AI product strategy</span><span class="tag">Human-in-the-loop</span><span class="tag">LLM integration</span><span class="tag">Health data safeguards</span><span class="tag">Evidence-led delivery</span></div>
+<p class="muted">This is a retrospective product and engineering decision record based on repository artefacts. It is not a customer case study, clinical study or claim of a production AI deployment.</p>
+</header>
+<main class="content">
+<section>
+<h2>1. The product problem</h2>
+<p>PulseGrid Health is designed to help organisations import aggregate community and workforce observations, screen historical time series for unusual changes, inspect the evidence behind candidate signals and coordinate documented human review.</p>
+<p>The product problem was not simply “add an AI chatbot.” A reviewer may need a concise explanation of what changed, why a statistical detector raised a candidate, what the data does not establish and which questions deserve investigation. At the same time, the platform operates in a sensitive domain where an unsupported model statement could be mistaken for a diagnosis, outbreak declaration or employment decision.</p>
+<div class="panel"><strong>Product question:</strong> Where can an LLM reduce interpretation effort without becoming the source of truth, inventing evidence or taking authority away from qualified reviewers?</div>
+</section>
+<section>
+<h2>2. The key product decision</h2>
+<p>Keep detection deterministic and use an optional language model only to interpret an already-existing candidate alert. The statistical median/MAD detector remains responsible for identifying unusual observations. The model is not asked to detect anomalies, calculate risk scores or decide what action an organisation should take.</p>
+<div class="flow">
+<article><h3>Deterministic layer</h3><p>Validated aggregate observations, historical baseline, detector version, threshold and candidate-alert evidence.</p></article>
+<article><h3>AI interpretation layer</h3><p>Qualitative summary, possible interpretations, data-quality caveats and review questions tied to supplied evidence IDs.</p></article>
+<article><h3>Human authority layer</h3><p>Authorised reviewers inspect the candidate, investigate, record findings and decide disposition.</p></article>
+<article><h3>Governance layer</h3><p>Tenant boundaries, cohort suppression, output validation, audit events, feature controls and explicit release gates.</p></article>
+</div>
+<p>This boundary limits the model's authority and makes the output easier to inspect, challenge and disable independently of the core workflow.</p>
+</section>
+<section>
+<h2>3. What the repository actually implements</h2>
+<ul>
+<li>A server-side, OpenAI-compatible provider adapter for an optional alert-explanation endpoint.</li>
+<li>Role-gated access to the explanation route and organisation-scoped retrieval of the alert, detection record and observation.</li>
+<li>Evidence assembly from the current observation, detector metadata and bounded historical observations.</li>
+<li>A strict structured response schema that rejects unexpected fields and requires <code>requires_human_review: true</code> and <code>classification: candidate_signal</code>.</li>
+<li>Evidence-reference validation against IDs supplied to the model. Unsupported references cause the response to be rejected.</li>
+<li>Numeric-claim rejection in model-authored prose; quantitative facts are returned separately from server-side records.</li>
+<li>Workforce cohort eligibility checks before model context is assembled, plus an audit event recording provider/model identifiers, schema version and evidence references.</li>
+<li>A configuration flag that is disabled by default. A successful live provider request has not been verified.</li>
+</ul>
+<p>These are repository-level implementation facts, not evidence that the AI feature is enabled in the hosted environment or ready for operational use.</p>
+<div class="panel"><strong>Important implementation distinction:</strong> the model provides qualitative interpretation only. Numeric facts are constructed by the server from persisted observations and detector output; the model is not trusted to supply or recalculate them.</div>
+</section>
+<section>
+<h2>4. Product safeguards and failure handling</h2>
+<h3>Evidence grounding</h3>
+<p>Every interpretation must cite evidence identifiers from the request packet. Unknown IDs are rejected. If evidence is weak or insufficient, the product contract expects the model to say so rather than fill gaps with plausible-sounding claims.</p>
+<h3>Privacy and access</h3>
+<p>Only authorised aggregate context is assembled. Organisation ownership is checked across the alert, detection and observation records. Workforce records are withheld when cohort size is unknown or below the configured minimum. Provider credentials remain server-side.</p>
+<h3>Human review and prohibited uses</h3>
+<p>The AI output is explicitly classified as a candidate signal and requires human review. The product boundary excludes diagnosis, treatment advice, outbreak confirmation, individual risk scoring, employee fitness assessment and automated employment or resource-allocation decisions.</p>
+<h3>Operational failure</h3>
+<p>The feature is optional and disabled by default. Provider unavailability, invalid structured output or unsupported evidence should fail the explanation request rather than silently degrade into an ungrounded answer. The deterministic detection and review workflow remains the core product path.</p>
+</section>
+<section>
+<h2>5. Alternatives considered</h2>
+<ul>
+<li><strong>Dashboard-only statistical alerts:</strong> simplest and most deterministic, but reviewers must do all narrative interpretation themselves.</li>
+<li><strong>AI-led detection or autonomous action:</strong> could appear more ambitious, but would blur the distinction between unusual data, interpretation and consequential decisions while increasing validation and governance burden.</li>
+<li><strong>Evidence-backed AI explanation with human review:</strong> adds a bounded interpretation aid while retaining deterministic detection, explicit evidence references and human authority. This was the selected product direction.</li>
+</ul>
+<p class="muted">This is a retrospective synthesis of the documented product and implementation choices, not a formal experiment, user study or measured comparison of reviewer outcomes.</p>
+</section>
+<section>
+<h2>6. How I would evaluate the feature before release</h2>
+<p>The repository includes synthetic evaluation for the deterministic detector. That is not an evaluation of LLM explanation quality. A separate AI release gate should measure:</p>
+<ul>
+<li>Evidence attribution precision and unsupported-claim rate, with zero unsupported claims on release-gating fixtures.</li>
+<li>Structured-schema validity, correct abstention when evidence is insufficient and numerical consistency.</li>
+<li>Prohibited-output rate, prompt-injection resistance, tenant-isolation behaviour and cohort-suppression enforcement.</li>
+<li>Provider timeout behaviour, latency, usage cost, rate limits and deterministic fallback.</li>
+<li>Reviewer usefulness, agreement and false-positive burden in a controlled study with qualified reviewers.</li>
+</ul>
+<p>These are proposed evaluation criteria, not reported results. Synthetic fixtures cannot establish clinical or epidemiological validity.</p>
+</section>
+<section>
+<h2>7. Broader AI product judgement</h2>
+<p>Atlas applies the same evidence-first principle to professional identity. Its current implementation focuses on owner-scoped identity, claims, projects, evidence provenance and independent review. AI-generated professional assessments and explainable matching remain planned, not implemented. The product deliberately avoids opaque reputation scoring and distinguishes self-reported claims from independently reviewed evidence.</p>
+<p>My AI product judgement is therefore not measured by the number of AI features proposed. It is demonstrated by deciding where AI can create bounded user value, where deterministic or human processes should remain authoritative, what evidence must support an output and which conditions must be met before release.</p>
+</section>
+<section>
+<h2>8. Current status and limitations</h2>
+<div class="boundary">PulseGrid's AI explanation adapter exists in the repository but is disabled by default; a successful live provider request is unverified. PulseGrid itself is a demonstration MVP, not clinically or epidemiologically validated. Atlas's AI intelligence features remain planned. No customer adoption, AI accuracy, reviewer time savings, clinical outcomes or production AI deployment are claimed.</div>
+<p>My FlyRank AI internship is separate evidence of structured backend AI engineering learning: the programme record lists ten assignments, more than 46 documented hours and a completed capstone, “Send the Link: Launch, Demo &amp; Story.” It is not presented as evidence that I shipped PulseGrid or Atlas AI features through that programme.</p>
+</section>
+<section>
+<h2>9. Product leadership demonstrated</h2>
+<ul>
+<li>Frame the user need around reviewer interpretation rather than adding AI for its own sake.</li>
+<li>Choose a bounded AI responsibility and preserve deterministic system behaviour.</li>
+<li>Translate risk boundaries into API, schema, privacy and access requirements.</li>
+<li>Define evaluation criteria and release gates before enabling a sensitive AI capability.</li>
+<li>Communicate what is implemented, what is disabled, what remains unverified and what is only planned.</li>
+</ul>
+<p>This case study supports my target alignment with AI Product Manager and technology product leadership roles. It does not claim prior employment under those titles or independent ownership of clinical AI validation.</p>
+<div class="links">
+<a href="https://github.com/ReignnRule11/PulseGridHealth">PulseGrid Health source ↗</a>
+<a href="https://github.com/ReignnRule11/PulseGridHealth/blob/main/docs/AI_ARCHITECTURE.md">AI architecture ↗</a>
+<a href="https://github.com/ReignnRule11/PulseGridHealth/blob/main/apps/api/app/ai_intelligence.py">AI implementation ↗</a>
+<a href="https://github.com/ReignnRule11/Atlas">Atlas source ↗</a>
+<a href="https://github.com/ReignnRule11/Atlas/blob/main/README.md">Atlas implementation status ↗</a>
+<a href="../cv.html">Recruiter CV ↗</a>
+</div>
+</section>
+</main>
+</div>
+</body>
+</html>
