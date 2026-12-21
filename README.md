@@ -102,6 +102,12 @@ A practical operating framework for moving an AI opportunity from problem framin
 
 - **[Read the AI product management playbook](https://reignnrule11.github.io/Portfolio/case-studies/ai-product-management-playbook.html)**
 
+### Atlas — identity and Proof infrastructure case study
+
+Atlas is an early-stage professional identity and evidence platform. Its documented API foundation includes OIDC issuer/subject owner mapping, owner-scoped domain APIs, typed Proof Graph relationships, reviewer-gated decisions, transactional audit events and explicit database migrations. The web application remains a starter shell and end-user workflows are incomplete. Submitted evidence URLs are not fetched or independently authenticated; reviewer decisions do not establish authorship, factual truth, quality or impact. AI assessments, opportunity matching, collaboration and payments remain planned rather than implemented.
+
+- **[Read the Atlas identity and Proof infrastructure case study](https://reignnrule11.github.io/Portfolio/case-studies/atlas.html)**
+
 ### Founder-led opportunity evaluation case study
 
 A retrospective decision framework explains how I compare early-stage product opportunities, assess feasibility and risk, identify the smallest decisive validation test and allocate limited delivery capacity. It applies the framework qualitatively to WAYVORAA, PulseGrid Health and Student Attendance DApp using documented product scope and release gates. It does not claim a historical scoring exercise, market study, customer-demand ranking or financial forecast.
@@ -158,6 +164,7 @@ Project stages are stated explicitly. A repository or preview link is not, by it
 | Project | Domain | Current stage | Focus |
 |---|---|---|---|
 | [TitanSync](https://github.com/ReignnRule11/Titansync-) | FinTech / infrastructure | Active development | Customer balance ledgers, transaction integrity, payment orchestration and resilient synchronization |
+| [Atlas](https://github.com/ReignnRule11/Atlas) | Professional identity / evidence infrastructure | Active development; API foundation | Owner-scoped identity, typed Proof Graph relationships, reviewer-gated decisions and audit events |
 | [PulseGrid Health](https://github.com/ReignnRule11/PulseGridHealth) | HealthTech / data | MVP and challenge development | Health-data ingestion, statistical anomaly detection and role-based review workflows |
 | [Student Attendance DApp](https://github.com/ReignnRule11/Student-Attendance-DApp) | Web3 / EdTech | Deployed on Ethereum Sepolia testnet | Wallet-based attendance, instructor authorization, timed sessions, EIP-712 signed QR authorizations and duplicate-attendance prevention |
 | [Mini DeFi Vault](https://github.com/ReignnRule11/Mini-DeFi-Vault) | Web3 / FinTech learning project | Deployed on Ethereum Sepolia testnet | Personal ETH deposit/withdrawal accounting, wallet integration and contract-level re-entrancy protection |
@@ -168,6 +175,13 @@ Project stages are stated explicitly. A repository or preview link is not, by it
 
 ### TitanSync — resilient financial infrastructure
 Explores the engineering challenges of financial operations when networks and external providers are unreliable. Work includes customer balance ledger foundations, transaction integrity, payment orchestration and synchronization. The project is under active development; provider integrations and financial operations must be evaluated against the implementation and test evidence in the repository.
+
+### Atlas — professional identity and evidence infrastructure
+
+Atlas explores an evidence-centred professional identity model that connects people, skills, experience, projects, claims and supporting evidence. The current API foundation documents OIDC issuer/subject ownership, owner-scoped APIs, typed Proof Graph relationships, reviewer-gated decisions, transactional audit events and explicit migrations. The web shell and end-user workflows remain incomplete. Evidence links are submitted references rather than independently authenticated proof; review decisions do not guarantee authorship, truth, quality or impact. AI assessments, opportunity matching, collaboration and payments are roadmap items, not implemented capabilities.
+
+- **Engineering case study:** https://reignnrule11.github.io/Portfolio/case-studies/atlas.html
+- **Source repository:** https://github.com/ReignnRule11/Atlas
 
 ### PulseGrid Health — population-health intelligence
 A health-data platform direction focused on CSV ingestion, statistical anomaly detection, organization workspaces and review workflows. AI-generated insights should remain evidence-grounded and subject to tenant isolation, cohort privacy and provider-failure controls.
