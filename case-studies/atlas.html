@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Atlas case study: an evidence-centred professional identity and proof platform, with owner-scoped APIs, OIDC identity mapping and independent review controls.">
+  <title>Atlas — Product & Engineering Case Study | Justus Okoro</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--text:#edf3fb;--muted:#a7b5c8;--line:#26364c;--accent:#69d6c4;--max:1040px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#1b3550 0,transparent 34%),var(--bg);color:var(--text);font:16px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font-weight:700}.topbar a:last-child{color:var(--accent)}
+    .hero{padding:76px 0 54px}.eyebrow,.kicker{color:var(--accent);font-size:.76rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.hero h1{font-size:clamp(2.7rem,7vw,5rem);line-height:1.04;letter-spacing:-.055em;margin:16px 0}.hero h1 span{color:var(--accent)}.lead{max-width:810px;color:var(--muted);font-size:clamp(1.08rem,2vw,1.28rem)}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btn{display:inline-flex;padding:10px 16px;border-radius:8px;border:1px solid var(--line);font-weight:750}.btn.primary{background:var(--accent);color:#07131c;border-color:var(--accent)}
+    .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 0}.fact{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}.fact strong{display:block;font-size:.78rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}.fact span{display:block;margin-top:4px;font-size:.93rem}
+    section{padding:46px 0;border-top:1px solid var(--line)}h2{font-size:clamp(1.65rem,4vw,2.25rem);line-height:1.15;letter-spacing:-.035em;margin:8px 0 16px}h3{font-size:1.08rem;margin:0 0 8px}p{margin:0 0 14px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,var(--panel),#0f1929);border:1px solid var(--line);border-radius:13px;padding:20px;min-width:0}.card p:last-child{margin-bottom:0}
+    .steps{counter-reset:step;display:grid;gap:12px}.step{display:grid;grid-template-columns:42px 1fr;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.step:before{counter-increment:step;content:counter(step,decimal-leading-zero);color:var(--accent);font-weight:850;font-size:1.05rem}.step p{margin:0}
+    .callout{border-left:3px solid var(--accent);padding:14px 18px;background:var(--panel);border-radius:0 10px 10px 0;margin-top:18px}.callout p{margin:0}
+    .limits{display:grid;grid-template-columns:1fr 1fr;gap:12px}.limit{padding:16px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}.limit strong{display:block;margin-bottom:6px}.limit.good strong{color:var(--accent)}.limit.caution strong{color:#f4c27a}
+    .links{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:16px}.links a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:4px}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere;color:#d9e7f5}
+    footer{padding:28px 0 42px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:700px){.wrap{width:calc(100% - 30px)}.hero{padding:52px 0 40px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.limits{grid-template-columns:1fr}section{padding:36px 0}.topbar{align-items:flex-start;flex-direction:column}.step{grid-template-columns:32px 1fr}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    .architecture-map{margin:0 0 8px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:14px}.architecture-map h2{margin:0 0 8px;font-size:clamp(1.45rem,3vw,1.9rem)}.architecture-map>p{margin:0 0 18px}
+    .architecture-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0;counter-reset:arch}.architecture-flow li{position:relative;min-width:0;padding:15px 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;counter-increment:arch}.architecture-flow li:before{content:"0" counter(arch);display:block;color:var(--accent);font-size:.75rem;font-weight:850;letter-spacing:.1em;margin-bottom:8px}.architecture-flow li:not(:last-child):after{content:"›";position:absolute;right:-9px;top:42%;z-index:2;color:var(--accent);font-size:1.35rem;font-weight:900}.architecture-flow strong{display:block;margin-bottom:5px;font-size:.92rem;line-height:1.3}.architecture-flow span{display:block;color:#a5b4fc;font-size:.75rem;font-weight:750;margin-bottom:7px;overflow-wrap:anywhere}.architecture-flow small{display:block;color:var(--muted);font-size:.79rem;line-height:1.5}.architecture-note{margin:14px 0 0!important;font-size:.85rem}
+    @media(max-width:850px){.architecture-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.architecture-flow li:not(:last-child):after{content:"↓";right:12px;top:auto;bottom:-16px}}
+    @media(max-width:480px){.architecture-map{padding:17px}.architecture-flow{grid-template-columns:1fr}.architecture-flow li:not(:last-child):after{content:"↓";right:16px;top:auto;bottom:-16px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar" aria-label="Case study navigation"><a href="../index.html">← Justus Okoro · Portfolio</a><a href="https://github.com/ReignnRule11/Atlas" target="_blank" rel="noreferrer">Atlas source repository ↗</a></nav>
+    <main>
+      <header class="hero">
+        <div class="eyebrow">Product case study · Professional identity · Proof infrastructure</div>
+        <h1>Atlas: <span>make professional capability demonstrable.</span></h1>
+        <p class="lead">An evidence-centred professional platform in development. Atlas connects identity, skills, experience, projects and claims through a user-controlled Proof Graph, while preserving the distinction between self-reported information and independently reviewed records. The current delivery milestone is the identity and proof API foundation—not a finished professional network or AI matching product.</p>
+        <div class="actions"><a class="btn primary" href="https://github.com/ReignnRule11/Atlas" target="_blank" rel="noreferrer">Inspect source repository ↗</a><a class="btn" href="https://github.com/ReignnRule11/Atlas/actions" target="_blank" rel="noreferrer">Review CI workflows ↗</a></div>
+        <div class="facts">
+          <div class="fact"><strong>Role</strong><span>Founder · Product direction · Systems architecture · Engineering</span></div>
+          <div class="fact"><strong>Architecture</strong><span>Next.js web shell · FastAPI modular monolith</span></div>
+          <div class="fact"><strong>Core stack</strong><span>Python · TypeScript · PostgreSQL · SQLAlchemy</span></div>
+          <div class="fact"><strong>Stage</strong><span>Identity & Proof foundation · Active development</span></div>
+        </div>
+      </header>
+      <section class="architecture-map" aria-labelledby="architecture-map-title">
+        <h2 id="architecture-map-title">System architecture at a glance</h2>
+        <p>Current implementation boundary · The web application is a starter shell; authenticated domain workflows are currently exposed through the API.</p>
+        <ol class="architecture-flow">
+          <li><strong>Web application</strong><span>Next.js 15 · React 19 · TypeScript</span><small>Starter dashboard shell; not yet a complete onboarding or profile experience.</small></li>
+          <li><strong>Identity boundary</strong><span>OIDC · RS256 · JWKS</span><small>Verifies configured provider tokens and maps issuer/subject to an Atlas owner.</small></li>
+          <li><strong>Domain API</strong><span>FastAPI · SQLAlchemy</span><small>Owner-scoped profiles, skills, experience, projects, evidence, claims and audit history.</small></li>
+          <li><strong>Proof & review</strong><span>PostgreSQL · reviewer grants</span><small>Typed claim relationships, independent decisions and append-only audit events.</small></li>
+          <li><strong>Delivery controls</strong><span>GitHub Actions · migrations</span><small>PostgreSQL-backed API checks, web type/build checks and approval-gated staging migrations.</small></li>
+        </ol>
+        <p class="architecture-note">This is a logical responsibility map, not a production deployment topology. A production identity provider, deployment, monitoring and security review are not established.</p>
+      </section>
+      <section>
+        <div class="kicker">01 · Product problem</div>
+        <h2>Professional capability is fragmented across disconnected records.</h2>
+        <p>Resumes, portfolios, source repositories, project tools and references each describe only part of a person's work. A claim such as a skill, role or contribution is not automatically supported simply because it appears in a profile or links to a URL.</p>
+        <p>Atlas is designed to create a user-controlled identity record where professional claims can be connected to projects, skills and evidence, with provenance and verification state visible. The product thesis prioritises trustworthy identity and proof before opportunity matching, collaboration or financial workflows.</p>
+      </section>
+      <section>
+        <div class="kicker">02 · Product strategy</div>
+        <h2>Build the trust foundation before activating the professional economy.</h2>
+        <div class="grid">
+          <article class="card"><h3>Identity before discovery</h3><p>The first milestone establishes an authenticated owner, profile, skills, experience and projects. Opportunity search and matching remain planned rather than being simulated in the current interface.</p></article>
+          <article class="card"><h3>Evidence is not a claim of truth</h3><p>Users can attach evidence references and connect them to claims. A submitted URL is not fetched or independently validated by the current API.</p></article>
+          <article class="card"><h3>Explainable reputation</h3><p>The product explicitly rejects opaque AI reputation scores. Any future signal must disclose its inputs, scope, limitations and ability to be challenged.</p></article>
+          <article class="card"><h3>Utility before scale</h3><p>Opportunity, workspaces, learning, network and economic features are sequenced behind a usable identity and proof foundation and future product validation.</p></article>
+        </div>
+      </section>
+      <section>
+        <div class="kicker">03 · Proof Graph workflow</div>
+        <h2>Connect a professional claim to records without overstating what they prove.</h2>
+        <div class="steps">
+          <div class="step"><div><h3>Authenticate and resolve the owner</h3><p>A protected API request supplies an OIDC access token. The API validates the configured issuer, audience, signature and required claims, then maps the verified issuer/subject pair to an internal owner record.</p></div></div>
+          <div class="step"><div><h3>Create private professional records</h3><p>The owner manages a profile, skills, experience, projects and evidence through owner-scoped routes. User-created skills, claims and evidence are marked self-reported by the server.</p></div></div>
+          <div class="step"><div><h3>Express a claim and its relationships</h3><p>A claim can be connected to owned evidence, skills or projects through typed relationships. Target ownership and relationship type are checked; duplicate graph edges return a conflict.</p></div></div>
+          <div class="step"><div><h3>Submit a claim or evidence for review</h3><p>The claimant can move an eligible self-reported, rejected or needs-changes item into pending review. The claimant cannot assign a reviewer or set a verified state.</p></div></div>
+          <div class="step"><div><h3>Record an independent decision</h3><p>A reviewer with an operator-provisioned active Proof grant can record a decision and rationale. Reviewers cannot verify their own records; decisions and associated audit events are persisted transactionally.</p></div></div>
+        </div>
+        <div class="callout"><p><strong>Trust boundary:</strong> a reviewer decision records an assessment of the submitted material. It does not automatically authenticate external URLs, establish authorship or prove the factual truth, quality, impact or proficiency implied by a claim.</p></div>
+      </section>
+      <section>
+        <div class="kicker">04 · Engineering decisions</div>
+        <h2>Keep identity, ownership, verification and audit responsibilities explicit.</h2>
+        <div class="grid">
+          <article class="card"><h3>1. Derive ownership from verified OIDC identity</h3><p><strong>Decision:</strong> map the validated token issuer and subject to an internal owner; do not accept a client-supplied owner ID as the authority for protected domain access.</p><p><strong>Trade-off:</strong> provider-neutral OIDC avoids Atlas managing passwords, but requires a configured trusted issuer, audience and JWKS endpoint. Production provider configuration and session lifecycle remain outstanding.</p></article>
+          <article class="card"><h3>2. Enforce owner scope at the API boundary</h3><p><strong>Decision:</strong> domain routes resolve the authenticated owner's profile and constrain reads, writes and graph targets to records belonging to that owner. New profiles, projects, evidence and claims default to private.</p><p><strong>Trade-off:</strong> explicit ownership checks reduce cross-account exposure, but they are not a completed security certification; broader authorization review, abuse controls and privacy lifecycle work remain necessary.</p></article>
+          <article class="card"><h3>3. Separate claimant actions from reviewer authority</h3><p><strong>Decision:</strong> claimants may submit eligible records for review but cannot set verification status or reviewer identity. Review decisions require an active operator-provisioned grant, a rationale and a reviewer distinct from the claimant.</p><p><strong>Trade-off:</strong> this creates a clearer separation of duties and review history, but reviewer onboarding and appeals are not self-service, and external evidence is not independently fetched or authenticated.</p></article>
+          <article class="card"><h3>4. Persist audit events with the domain mutation</h3><p><strong>Decision:</strong> write audit events in the same database transaction as relevant project, evidence, claim and relationship mutations. A database trigger rejects updates and deletes to audit rows.</p><p><strong>Trade-off:</strong> transactional, append-only history improves traceability, but it is not tamper-proof against a database superuser or table owner. Audit export and a web history interface are not implemented.</p></article>
+          <article class="card"><h3>5. Make schema changes explicit and operator-controlled</h3><p><strong>Decision:</strong> use ordered SQL migrations with a checksum ledger and PostgreSQL advisory locking; keep staging migration execution behind a protected approval environment and scoped credentials.</p><p><strong>Trade-off:</strong> explicit migration control reduces accidental startup-time schema changes, but requires an operator runbook and careful baseline handling. The workflow does not deploy application code or provision/restore databases.</p></article>
+          <article class="card"><h3>6. Start with a modular monolith</h3><p><strong>Decision:</strong> keep API configuration, authentication, domain models, database access, schemas and route modules in one FastAPI service backed by PostgreSQL.</p><p><strong>Trade-off:</strong> a modular monolith keeps local operation and consistency simpler while the domain is evolving. Service extraction is deferred until operational evidence justifies its cost.</p></article>
+        </div>
+      </section>
+      <section>
+        <div class="kicker">05 · Implementation evidence</div>
+        <h2>Inspect the API, proof controls, migrations and automated checks.</h2>
+        <div class="grid">
+          <article class="card"><h3>Identity and owner mapping</h3><p>OIDC token verification and owner resolution are implemented in the API core and auth routes. <a href="https://github.com/ReignnRule11/Atlas/blob/main/services/api/app/core/auth.py" target="_blank" rel="noreferrer">Authentication module</a> · <a href="https://github.com/ReignnRule11/Atlas/blob/main/services/api/app/core/owners.py" target="_blank" rel="noreferrer">Owner mapping</a>.</p></article>
+          <article class="card"><h3>Claims, evidence and verification</h3><p>Owner-scoped claim/evidence routes and reviewer-gated decision handling are implemented in separate route modules. <a href="https://github.com/ReignnRule11/Atlas/blob/main/services/api/app/routes/claims.py" target="_blank" rel="noreferrer">Claims API</a> · <a href="https://github.com/ReignnRule11/Atlas/blob/main/services/api/app/routes/verification.py" target="_blank" rel="noreferrer">Verification API</a>.</p></article>
+          <article class="card"><h3>Persistence and audit controls</h3><p>Versioned PostgreSQL migrations define identity/proof records, graph relationships, audit events and independent verification. <a href="https://github.com/ReignnRule11/Atlas/tree/main/services/api/migrations" target="_blank" rel="noreferrer">Migration history</a> · <a href="https://github.com/ReignnRule11/Atlas/blob/main/services/api/app/routes/audit.py" target="_blank" rel="noreferrer">Audit history route</a>.</p></article>
+          <article class="card"><h3>Automated checks</h3><p>API CI provisions PostgreSQL 16, runs pytest including migration integration checks and compiles Python sources. Web CI runs TypeScript type-checking and a production build. <a href="https://github.com/ReignnRule11/Atlas/blob/main/.github/workflows/api.yml" target="_blank" rel="noreferrer">API workflow</a> · <a href="https://github.com/ReignnRule11/Atlas/blob/main/.github/workflows/web.yml" target="_blank" rel="noreferrer">Web workflow</a>.</p></article>
+        </div>
+        <div class="callout"><p><strong>Evidence boundary:</strong> passing automated checks demonstrate the tested code paths and build conditions, not production operation, security certification, user adoption or the truth of professional claims. Documentation-only changes do not exercise application test suites.</p></div>
+      </section>
+      <section>
+        <div class="kicker">06 · My contribution</div>
+        <h2>Product thesis, trust model and implementation sequencing.</h2>
+        <p>I shaped the evidence-first product direction and the initial sequence around identity and proof before opportunity discovery or economic workflows. The repository reflects the system boundaries: OIDC-based identity mapping, owner-scoped domain APIs, typed Proof Graph relationships, reviewer-gated decisions, transactional audit history and explicit migration operations.</p>
+        <p>The technical work is deliberately presented as an early foundation. The current web interface remains a starter dashboard, and the API is ahead of the end-user experience.</p>
+      </section>
+      <section>
+        <div class="kicker">07 · Current limitations & next gates</div>
+        <h2>An active development foundation, not a complete professional network.</h2>
+        <div class="limits">
+          <div class="limit good"><strong>Implemented and documented</strong><p>FastAPI service; OIDC access-token verification; owner mapping; private owner-scoped profiles, skills, experience, projects, evidence and claims; typed Proof Graph links; reviewer-gated decisions; transactional audit events; ordered PostgreSQL migrations; API and web CI workflows.</p></div>
+          <div class="limit caution"><strong>Not yet established</strong><p>Production identity-provider configuration; complete onboarding and profile workflows; public profile/proof endpoints; external evidence ingestion or authorship checks; appeals; opportunity search and matching; AI agents or assessments; collaboration, contracts, payments or escrow; production deployment, monitoring, backups and completed security review.</p></div>
+        </div>
+        <p>Atlas is not production-ready. Do not upload sensitive identity documents, confidential client materials or private evidence to the current development system. No customer adoption, revenue or validated market-demand claim is made here.</p>
+      </section>
+      <section>
+        <div class="kicker">08 · Explore the work</div>
+        <h2>Source code and engineering documentation.</h2>
+        <div class="links">
+          <a href="https://github.com/ReignnRule11/Atlas" target="_blank" rel="noreferrer">Atlas repository ↗</a>
+          <a href="https://github.com/ReignnRule11/Atlas/blob/main/README.md" target="_blank" rel="noreferrer">Implementation README ↗</a>
+          <a href="https://github.com/ReignnRule11/Atlas/blob/main/docs/proof-graph-foundation.md" target="_blank" rel="noreferrer">Proof Graph foundation ↗</a>
+          <a href="https://github.com/ReignnRule11/Atlas/blob/main/docs/proof-graph-api.md" target="_blank" rel="noreferrer">Proof Graph API notes ↗</a>
+          <a href="https://github.com/ReignnRule11/Atlas/blob/main/docs/staging-migrations.md" target="_blank" rel="noreferrer">Staging migration runbook ↗</a>
+          <a href="https://github.com/ReignnRule11/Atlas/actions" target="_blank" rel="noreferrer">CI and workflow history ↗</a>
+        </div>
+      </section>
+    </main>
+    <footer><span>Justus Okoro · Founder · Technology Product Leader · Systems Architect</span><a href="../index.html">Back to portfolio ↑</a></footer>
+  </div>
+</body>
+</html>
