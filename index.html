@@ -32,9 +32,11 @@
     @media(display-mode:standalone){.nav{padding-top:max(16px,env(safe-area-inset-top))}body{padding-bottom:env(safe-area-inset-bottom)}}
 
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+      .skip-link{position:absolute;top:-60px;left:16px;z-index:100;padding:10px 14px;background:var(--accent);color:#07131c;border-radius:8px;font-weight:800}.skip-link:focus{top:12px}
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#top">Skip to main content</a>
   <div class="wrap">
     <nav class="nav" aria-label="Main navigation">
       <a class="brand" href="#top">JUSTUS OKORO</a>
@@ -46,7 +48,7 @@
         <button class="install-btn" id="install-app" type="button" hidden>Install app</button>
       </div>
     </nav>
-    <main id="top">
+    <main id="top" tabindex="-1">
       <header class="hero">
         <div class="eyebrow">Full-stack engineering · Founder-led product development · Systems architecture</div>
         <h1>I build <span>technology products</span> from vision to working systems.</h1>
