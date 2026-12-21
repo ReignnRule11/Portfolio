@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-to-impact portfolio: product decisions, contribution, implementation proof, current stage and validation gates.">
+<title>Evidence to Impact | Justus Okoro</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--line:#293650;--text:#edf2ff;--muted:#aab7cf;--accent:#8cb8ff;--green:#9bd8bd;--amber:#f2cc8f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}.wrap{width:min(1080px,calc(100% - 32px));margin:auto}
+header{padding:54px 0 34px;border-bottom:1px solid var(--line)}.eyebrow,.tag,.status{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+.eyebrow{color:var(--green);font-weight:700}h1{font-size:clamp(2.1rem,6vw,3.7rem);line-height:1.08;letter-spacing:-.04em;margin:.55rem 0 1rem}
+.lead{max-width:780px;color:var(--muted);font-size:1.1rem}.intro{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.intro a,.back{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:8px 13px;text-decoration:none}
+main{padding:30px 0 56px}.method{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 30px}
+.method div,.card,.note{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}.method strong{display:block;font-size:.92rem}.method span{display:block;color:var(--muted);font-size:.88rem;margin-top:5px}
+h2{font-size:1.5rem;letter-spacing:-.02em;margin:32px 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card h3{margin:0 0 7px;font-size:1.2rem}.card p{margin:8px 0;color:var(--muted)}.status{color:var(--green);font-weight:700}.tag{display:inline-block;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 8px;margin:3px 4px 0 0;text-transform:none;letter-spacing:0}
+dl{margin:14px 0 0;display:grid;grid-template-columns:115px 1fr;gap:7px 12px;font-size:.92rem}dt{color:var(--muted);font-weight:650}dd{margin:0}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;font-size:.9rem}.note{margin-top:20px;color:var(--muted)}.note strong{color:var(--text)}
+footer{border-top:1px solid var(--line);padding:22px 0 38px;color:var(--muted);font-size:.9rem}
+@media(max-width:720px){.method{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Portfolio evidence · Decision to delivery</div>
+<h1>Evidence to impact</h1>
+<p class="lead">A recruiter-facing view of how product decisions connect to my contribution, implementation evidence and the next validation gate. It separates what is built from what is live, tested, independently verified or still a hypothesis.</p>
+<div class="intro"><a href="../">Portfolio home</a><a href="../cv.html">Recruiter CV</a><a href="../case-studies/">Case study library</a></div>
+</div></header>
+<main class="wrap">
+<section aria-labelledby="method-title"><h2 id="method-title">How to read the evidence</h2>
+<div class="method">
+<div><strong>1. Decision</strong><span>The user or system problem and the product/architecture choice.</span></div>
+<div><strong>2. Contribution</strong><span>My founder, product, coordination or hands-on engineering role.</span></div>
+<div><strong>3. Proof</strong><span>Source, deployed surface, tests, transactions or documented workflow.</span></div>
+<div><strong>4. Validation</strong><span>What remains to be tested before stronger impact claims are justified.</span></div>
+</div></section>
+<section aria-labelledby="selected-title"><h2 id="selected-title">Selected project evidence</h2>
+<div class="grid">
+<article class="card">
+<div class="status">Deployed PWA · bounded offline capability</div><h3>WAYVORAA — travel continuity</h3>
+<p><strong>Decision:</strong> prioritise connected trip preparation, private document handling and continuity under unreliable connectivity, while keeping essential travel and safety access distinct from future paid features.</p>
+<dl><dt>Contribution</dt><dd>Founder-led product direction, workflow prioritisation, architecture decisions and hands-on delivery across the web application.</dd>
+<dt>Implementation proof</dt><dd>Production PWA, Supabase authentication, private travel-document vault, device-local travel data and exportable offline packs.</dd>
+<dt>Validation gate</dt><dd>Offline app-shell and saved packs do not establish offline road routing. Commercial conversion, repeat usage and revenue are not measured here.</dd></dl>
+<div class="links"><a href="https://wayvoraa.vercel.app/">Live product</a><a href="https://github.com/ReignnRule11/timezone-clock">Source repository</a><a href="../case-studies/wayvoraa.html">Case study</a></div>
+</article>
+<article class="card">
+<div class="status">Demonstration MVP · human review required</div><h3>PulseGrid Health — trustworthy early-warning workflow</h3>
+<p><strong>Decision:</strong> use deterministic median/MAD screening to surface candidate signals, then route them to accountable human review rather than automate clinical or epidemiological decisions.</p>
+<dl><dt>Contribution</dt><dd>Founder-led product framing, system architecture, workflow definition and engineering across web/API/data boundaries.</dd>
+<dt>Implementation proof</dt><dd>Next.js and FastAPI modular monolith, PostgreSQL persistence, aggregate ingestion, evidence-backed alerts, review history, organisation-scoped access and RLS. CI and test suites are documented in the repository.</dd>
+<dt>Validation gate</dt><dd>Not clinically or epidemiologically validated; synthetic evaluation is not field validation. Optional LLM explanation is disabled by default and a successful live provider request is unverified.</dd></dl>
+<div class="links"><a href="https://pulsegridhealth.vercel.app/">Hosted preview</a><a href="https://github.com/ReignnRule11/PulseGridHealth">Source repository</a><a href="../case-studies/pulsegrid-health.html">Technical case study</a><a href="../case-studies/pulsegrid-product-decision.html">Product decision</a></div>
+</article>
+<article class="card">
+<div class="status">Ethereum Sepolia · live acceptance gate open</div><h3>Student Attendance DApp — verifiable attendance</h3>
+<p><strong>Decision:</strong> put role permissions, session rules and signed attendance authorisation in the smart contract; treat the browser as an untrusted client.</p>
+<dl><dt>Contribution</dt><dd>Product workflow definition, architecture and coordinated implementation across web, backend and contract work.</dd>
+<dt>Implementation proof</dt><dd>Deployed Sepolia contract, Next.js/TypeScript wallet workflows, Solidity role controls, EIP-712 signatures, Foundry tests and automated web CI.</dd>
+<dt>Validation gate</dt><dd>Testnet deployment and automated/local tests are not production assurance. Live two-wallet Sepolia acceptance and independent security audit remain outstanding; QR sharing cannot prove physical presence.</dd></dl>
+<div class="links"><a href="https://student-attendance-dapp-vert.vercel.app/">Hosted app</a><a href="https://github.com/ReignnRule11/Student-Attendance-DApp">Source repository</a><a href="https://sepolia.etherscan.io/address/0xE76834eE976f300743C6ef5e93ed20Ac4deD26d2">Sepolia contract</a><a href="../case-studies/student-attendance.html">Case study</a></div>
+</article>
+<article class="card">
+<div class="status">Sepolia testnet · transaction evidence documented</div><h3>Mini DeFi Vault — wallet-scoped accounting</h3>
+<p><strong>Decision:</strong> keep each wallet's deposit and withdrawal accounting explicit, enforce balance limits in the contract and use a re-entrancy guard.</p>
+<dl><dt>Contribution</dt><dd>Hands-on full-stack implementation across Solidity, React/TypeScript and wallet/transaction integration.</dd>
+<dt>Implementation proof</dt><dd>Verified Sepolia contract source, Foundry test coverage, CI build/test evidence and a documented successful 0.001 ETH deposit-and-withdrawal exercise.</dd>
+<dt>Validation gate</dt><dd>Educational testnet software only; no independent security audit and no real-funds or production-finance claim.</dd></dl>
+<div class="links"><a href="https://reignnrule11.github.io/Mini-DeFi-Vault/">Testnet demo</a><a href="https://github.com/ReignnRule11/Mini-DeFi-Vault">Source repository</a><a href="https://sepolia.etherscan.io/address/0x601491dace86294f9dfc3adcff3c739ae5aa4a1c">Contract activity</a><a href="../case-studies/mini-defi-vault.html">Case study</a></div>
+</article>
+<article class="card">
+<div class="status">QDay Aevum testnet · challenge prototype</div><h3>AevumPay — invoice settlement primitive</h3>
+<p><strong>Decision:</strong> use invoice-based, exact-amount token settlement with on-chain payer, expiry and one-time settlement rules; keep market quotes read-only and separate from payment execution.</p>
+<dl><dt>Contribution</dt><dd>Solo-built challenge prototype spanning product scope, Solidity contracts and a wallet-connected web interface.</dd>
+<dt>Implementation proof</dt><dd>QDay Aevum testnet contract deployment, documented Foundry suite (14 tests) and successful frontend typecheck/build in CI.</dd>
+<dt>Validation gate</dt><dd>Repository documentation still lists explorer source verification and live end-to-end invoice settlement as outstanding. Not audited or suitable for real funds.</dd></dl>
+<div class="links"><a href="https://aevumpay-puce.vercel.app/">Hosted interface</a><a href="https://github.com/ReignnRule11/AevumPay">Source repository</a><a href="https://explorer-test.qday.info/address/0x961d85935D6b858aeAe802832aEC6c1cb6b3E9b4">Testnet contract</a><a href="../case-studies/aevumpay.html">Case study</a></div>
+</article>
+<article class="card">
+<div class="status">Active development · identity/proof foundation</div><h3>Atlas — evidence-first professional infrastructure</h3>
+<p><strong>Decision:</strong> establish user-controlled identity, claims and evidence provenance before building discovery, matching or AI-generated assessments.</p>
+<dl><dt>Contribution</dt><dd>Founder/product direction, systems architecture and staged delivery across the identity and proof foundation.</dd>
+<dt>Implementation proof</dt><dd>FastAPI identity and owner-scoped profile/project/evidence/claim APIs, review submissions, audit history, database migrations and CI workflows.</dd>
+<dt>Validation gate</dt><dd>Not production-ready. Complete user-facing onboarding, configured production identity, public proof graph, external evidence verification, matching and AI assessments are not implemented.</dd></dl>
+<div class="links"><a href="https://github.com/ReignnRule11/Atlas">Source repository</a></div>
+</article>
+<article class="card">
+<div class="status">Engineering foundation · application features not implemented</div><h3>BankReady — SME financial readiness</h3>
+<p><strong>Decision:</strong> frame financial readiness around traceable business records and explainable evidence gaps, not opaque credit scores or funding promises.</p>
+<dl><dt>Contribution</dt><dd>Product direction, requirements and architecture foundation through the AFRINOVA AI challenge team.</dd>
+<dt>Implementation proof</dt><dd>Product requirements, proposed architecture, security/privacy model, delivery roadmap, a minimal FastAPI health endpoint and CI foundation.</dd>
+<dt>Validation gate</dt><dd>Sales/expense capture, persistence, authentication, document workflows and AI assistance are not implemented. No lender endorsement or funding outcome is claimed.</dd></dl>
+<div class="links"><a href="https://github.com/ReignnRule11/BankReady">Source repository</a></div>
+</article>
+</div></section>
+<div class="note"><strong>Impact measurement policy.</strong> The projects above demonstrate decisions, implementation and validation evidence—not measured customer or commercial outcomes. User adoption, retention, learning or health outcomes, revenue, cost savings and operational improvement are labelled unmeasured unless a linked source provides a defensible baseline, method and result. A successful build, test or deployment is not presented as proof of product-market fit or production readiness.</div>
+</main>
+<footer><div class="wrap">Justus Okoro · Founder, Technology Product Leader & Systems Architect · <a href="https://linkedin.com/in/justus-okoro-358025199">LinkedIn</a> · <a href="https://github.com/ReignnRule11">GitHub</a></div></footer>
+</body></html>
