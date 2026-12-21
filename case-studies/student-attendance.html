@@ -50,6 +50,15 @@
     .evidence-card code{overflow-wrap:anywhere}
     .evidence-boundary{margin:14px 0 0!important;padding:12px 14px;border-left:3px solid var(--accent);background:var(--bg);font-size:.86rem;color:var(--muted)}
     @media(max-width:620px){.implementation-evidence{padding:17px}.evidence-grid{grid-template-columns:1fr}}
+    .decision-record{margin:0 0 8px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+    .decision-record>p{margin:0 0 18px;color:var(--muted)}
+    .decision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .decision-card{min-width:0;padding:16px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+    .decision-card h3{margin:0 0 8px;font-size:1rem}
+    .decision-card p{margin:0 0 9px;font-size:.88rem;line-height:1.55}
+    .decision-card p:last-child{margin:0}
+    .decision-card strong{color:var(--text)}
+    @media(max-width:620px){.decision-record{padding:17px}.decision-grid{grid-template-columns:1fr}}
 
   </style>
 </head>
@@ -90,6 +99,17 @@
         </div>
         <p class="evidence-boundary">Evidence boundary: local multi-wallet Foundry tests and browser rendering checks are not live wallet transactions. The documented two-wallet Sepolia acceptance procedure remains outstanding; the contract has not had an independent audit.</p>
       </section>
+
+<section class="decision-record" aria-labelledby="decision-record-title">
+<h2 id="decision-record-title">Engineering decisions & trade-offs</h2>
+<p>A concise decision record showing why the system is divided this way, what each choice enables and which risk remains visible.</p>
+<div class="decision-grid">
+<article class="decision-card"><h3>1. Put attendance authority in the contract</h3><p><strong>Decision:</strong> Solidity enforces instructor/student permissions, session windows and duplicate prevention; backend services handle organisation workflows and reporting.</p><p><strong>Trade-off:</strong> On-chain rules are independently enforceable, but transactions require a supported wallet, network access and gas.</p></article>
+<article class="decision-card"><h3>2. Bind QR approval with EIP-712</h3><p><strong>Decision:</strong> Typed signatures include session, nonce and expiry, with the signing domain bound to chain ID and contract address.</p><p><strong>Trade-off:</strong> This limits stale and cross-domain replay, but cannot prevent a valid QR image from being photographed or forwarded before expiry.</p></article>
+<article class="decision-card"><h3>3. Separate contract state from reporting</h3><p><strong>Decision:</strong> Contract events feed backend indexing and CSV/reporting workflows; the contract remains the attendance authority.</p><p><strong>Trade-off:</strong> Reporting is easier to query, but indexed views can lag or become unavailable and must not be mistaken for live contract state.</p></article>
+<article class="decision-card"><h3>4. Treat automated checks as a release gate, not live proof</h3><p><strong>Decision:</strong> Foundry acceptance/invariant tests, web CI and Playwright smoke checks cover separate layers.</p><p><strong>Trade-off:</strong> This gives repeatable local and CI evidence, but real two-wallet Sepolia acceptance and independent security review remain outstanding.</p></article>
+</div>
+</section>
 
 <section><div class="kicker">01 · Product problem</div><h2>Attendance needs accountable roles and a consistent record.</h2>
 <p>Manual attendance can require instructors to reconcile paper lists, spreadsheets and late corrections. A wallet-based workflow offers a way to define who can create a session, which student wallets are eligible, and what evidence is accepted for a check-in.</p>
