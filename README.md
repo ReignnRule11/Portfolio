@@ -58,6 +58,12 @@ A founder-led strategy record explains how WAYVORAA's travel-product opportunity
 - **[Read the WAYVORAA product strategy case study](https://reignnrule11.github.io/Portfolio/case-studies/wayvoraa-product-strategy.html)**
 - **[Read the WAYVORAA product case study](https://reignnrule11.github.io/Portfolio/case-studies/wayvoraa.html)**
 
+### Founder & technology leadership case study
+
+A practical account of founder-led delivery leadership: framing outcomes, translating priorities into bounded responsibilities, coordinating contributors, managing milestones, reviewing deliverables and communicating status through evidence. It distinguishes implementation, automated testing, deployment, live acceptance and commercial validation. The case study does not claim a formal people-management title, a specific team size, quantified delivery improvements or unverified business outcomes.
+
+- **[Read the founder & technology leadership case study](https://reignnrule11.github.io/Portfolio/case-studies/founder-technology-leadership.html)**
+
 ### Founder-led opportunity evaluation case study
 
 A retrospective decision framework explains how I compare early-stage product opportunities, assess feasibility and risk, identify the smallest decisive validation test and allocate limited delivery capacity. It applies the framework qualitatively to WAYVORAA, PulseGrid Health and Student Attendance DApp using documented product scope and release gates. It does not claim a historical scoring exercise, market study, customer-demand ranking or financial forecast.
