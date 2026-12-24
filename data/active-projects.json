@@ -3,6 +3,15 @@
   "visibility": "public-only",
   "projects": [
     {
+      "name": "BankReady",
+      "full_name": "ReignnRule11/BankReady",
+      "html_url": "https://github.com/ReignnRule11/BankReady",
+      "description": null,
+      "language": "Python",
+      "pushed_at": "2026-12-24T08:35:25Z",
+      "default_branch": "main"
+    },
+    {
       "name": "Atlas",
       "full_name": "ReignnRule11/Atlas",
       "html_url": "https://github.com/ReignnRule11/Atlas",
@@ -18,15 +27,6 @@
       "description": "A full stack wallet-based attendance application targeting Ethereum Sepolia. ",
       "language": "TypeScript",
       "pushed_at": "2026-12-15T14:10:53Z",
-      "default_branch": "main"
-    },
-    {
-      "name": "BankReady",
-      "full_name": "ReignnRule11/BankReady",
-      "html_url": "https://github.com/ReignnRule11/BankReady",
-      "description": null,
-      "language": "Python",
-      "pushed_at": "2026-12-14T12:42:46Z",
       "default_branch": "main"
     },
     {
